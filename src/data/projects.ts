@@ -5,6 +5,8 @@ import {
   HeartPulse,
   Trophy,
   Clipboard,
+  Bot,
+  Book,
   type LucideIcon,
 } from "lucide-react";
 
@@ -30,6 +32,62 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+  slug: "next-gen-ai-desktop-assistant",
+  title: "Next-Gen AI Desktop Assistant",
+  url: "https://github.com/RanaTalha04/GemServe",
+  platform: "AI & Desktop",
+  role: "UI & Task Management",
+  tools: [
+    "Python",
+    "PySide6",
+    "Vosk",
+    "Pyttsx3",
+    "NLTK",
+    "psutil",
+    "PyAudio",
+    "schedule",
+  ],
+  description:
+    "A fully offline, privacy-first desktop assistant that accepts voice and text commands to perform file management, application control, task scheduling, and web search.",
+  longDescription:
+    "Designed and built a modular AI desktop assistant that replaces manual keyboard and mouse input with natural language commands. The system uses Vosk for offline speech recognition, NLTK for rule-based command parsing, and PySide6 for a responsive GUI with light/dark theme support. Core features include file operations, wake-word activation, a custom file tagging system, time-based reminders, application control via psutil, and text-to-speech feedback through Pyttsx3. All processing runs locally with no data sent to external servers.",
+  highlights: [
+    "Fully offline — no audio or user data leaves the machine",
+    "Wake-word activation with low-CPU background keyword spotting",
+    "File tagging system for retrieval by keyword rather than filename",
+    "Dual input mode: voice via Vosk and text via PySide6 GUI",
+    "Modular three-layer architecture: UI, Core Processing, Output",
+  ],
+  status: "completed",
+  featured: true,
+  icon: BarChart3,
+  color: "data-ml",
+  gradient: "from-data-ml/20 to-data-ml/5",
+},
+  {
+    slug: "customer-service-draft-agent-with-approval-gate",
+    title: "Customer-Service-Draft-Agent-with-Approval-Gate",
+    url: "https://github.com/RanaTalha04/Customer-Service-Draft-Agent-with-Approval-Gate",
+    platform: "Gen AI",
+    role: "AI Engineer",
+    tools: ["Python", "Ollama", "llama-3.1 3b", "langchain", "AI"],
+    description:
+      "A small prototype for generating customer-service reply drafts with a human approval gate",
+    longDescription:
+      "A small prototype for generating customer-service reply drafts with a human approval gate. The agent takes a buyer message and order context, uses a local LLM through Ollama to draft a response, and pauses for manual approval before anything is considered 'sent.'",
+    highlights: [
+      "Accepts a buyer message and optional order context",
+      "Classifies the issue type.",
+      "Generates a professional draft reply using a local language model",
+      "Requires a human to approve or reject the draft before the output is treated as sent",
+    ],
+    status: "completed",
+    featured: true,
+    icon: Bot,
+    color: "data-ml",
+    gradient: "from-data-ml/20 to-data-ml/5",
+  },
+  {
     slug: "clinical-risk-classification",
     title: "Clinical Risk Classification System",
     url: "http://github.com/RanaTalha04/Clinical-Risk-Classification-System",
@@ -46,64 +104,31 @@ export const projects: Project[] = [
       "Ensemble methods delivered strongest cross-validated performance",
     ],
     status: "completed",
-    featured: true,
+    featured: false,
     icon: HeartPulse,
     color: "data-ml",
     gradient: "from-data-ml/20 to-data-ml/5",
   },
-    {
-    slug: "next-gen-ai-desktop-assistant",
-    title: "Next-Gen AI Desktop Assistant",
-    url: "https://github.com/RanaTalha04/GemServe",
-    platform: "AI & Desktop",
-    role: "UI & Task Management",
-    tools: [
-      "Python",
-      "PySide6",
-      "Vosk",
-      "Pyttsx3",
-      "NLTK",
-      "psutil",
-      "PyAudio",
-      "schedule",
-    ],
+  {
+    slug: "student-performance-predictor",
+    title: "Student Performance Predictor",
+    url: "https://github.com/RanaTalha04/student-performance-predictor",
+    platform: "Machine Learning",
+    role: "ML Engineer",
+    tools: ["Python", "Scikit-learn", "FastAPI", "Docker", "Pydantic"],
     description:
-      "A fully offline, privacy-first desktop assistant that accepts voice and text commands to perform file management, application control, task scheduling, and web search.",
+      "A machine learning system that predicts student academic performance (final grade) from demographic, social, and school-related features. The project includes a full training pipeline and a FastAPI service for real-time inference.",
     longDescription:
-      "Designed and built a modular AI desktop assistant that replaces manual keyboard and mouse input with natural language commands. The system uses Vosk for offline speech recognition, NLTK for rule-based command parsing, and PySide6 for a responsive GUI with light/dark theme support. Core features include file operations, wake-word activation, a custom file tagging system, time-based reminders, application control via psutil, and text-to-speech feedback through Pyttsx3. All processing runs locally with no data sent to external servers.",
+      "A machine learning system that predicts student academic performance (final grade) from demographic, social, and school-related features. The project includes a full training pipeline and a FastAPI service for real-time inference. Built with Python, Pandas, Scikit-Learn." ,
+
     highlights: [
-      "Fully offline — no audio or user data leaves the machine",
-      "Wake-word activation with low-CPU background keyword spotting",
-      "File tagging system for retrieval by keyword rather than filename",
-      "Dual input mode: voice via Vosk and text via PySide6 GUI",
-      "Modular three-layer architecture: UI, Core Processing, Output",
+      "Preprocess and transform input features",
+      "Train and evaluate a regression model for final grade estimation",
     ],
     status: "completed",
     featured: true,
-    icon: BarChart3,
-    color: "data-ml",
-    gradient: "from-data-ml/20 to-data-ml/5",
-  },
-  {
-    slug: "cricket-performance-analysis",
-    title: "Cricketer Performance Analysis",
-    url: "https://github.com/RanaTalha04/Cricketer-Performance-Analysis",
-    platform: "Machine Learning",
-    role: "ML Engineer",
-    tools: ["Python", "Scikit-learn", "Pandas", "NumPy", "Seaborn"],
-    description:
-      "An end-to-end machine learning project that predicts a batsman’s expected runs in the next match using Cricsheet ball-by-ball data.",
-    longDescription:
-     "An end-to-end machine learning project that predicts a batsman’s expected runs in the next match using Cricsheet ball-by-ball data. Includes a full ETL pipeline, feature engineering, model training, and a Streamlit app for real-time predictions. Built with Python, Pandas, Scikit-Learn, and love for cricket." ,
-
-    highlights: [
-      "Data preprocessing and feature scaling pipeline",
-      "Compared Logistic Regression, Random Forest, and SVM",
-    ],
-    status: "completed",
-    featured: false,
-    icon: Trophy,
-    color: "data-ml",
+    icon: Book,
+    color: "data-secondary",
     gradient: "from-data-ml/20 to-data-ml/5",
   },
   {
@@ -123,8 +148,31 @@ export const projects: Project[] = [
       "Validated request/response schemas with Pydantic",
     ],
     status: "completed",
-    featured: false,
+    featured: true,
     icon: Brain,
+    color: "data-secondary",
+    gradient: "from-data-secondary/20 to-data-secondary/5",
+  },
+    {
+    slug: "task-management-application",
+    title: "Task Management Application",
+    url: "https://github.com/RanaTalha04/Task-Management-Application",
+    platform: "Backend",
+    role: "Backend Engineer",
+    tools: ["FastAPI", "Python", "JWT tokens", "PostgreSQL"],
+    description:
+      "A backend-only task management application built with FastAPI and Python.",
+    longDescription:
+      "This application provides a RESTful API for managing tasks. Users can create, read, update, and delete tasks. It includes features like user authentication.",
+    highlights: [
+      "User registration and authentication",
+      "User login using tokens",
+      "Create, read, update, and delete tasks",
+      "API documentation with Swagger UI",
+    ],
+    status: "completed",
+    featured: false,
+    icon: Clipboard,
     color: "data-secondary",
     gradient: "from-data-secondary/20 to-data-secondary/5",
   },
@@ -181,29 +229,7 @@ export const projects: Project[] = [
     color: "data-tertiary",
     gradient: "from-data-tertiary/20 to-data-tertiary/5",
   },
-  {
-    slug: "task-management-application",
-    title: "Task Management Application",
-    url: "https://github.com/RanaTalha04/Task-Management-Application",
-    platform: "Backend",
-    role: "Backend Engineer",
-    tools: ["FastAPI", "Python", "JWT tokens", "PostgreSQL"],
-    description:
-      "A backend-only task management application built with FastAPI and Python.",
-    longDescription:
-      "This application provides a RESTful API for managing tasks. Users can create, read, update, and delete tasks. It includes features like user authentication.",
-    highlights: [
-      "User registration and authentication",
-      "User login using tokens",
-      "Create, read, update, and delete tasks",
-      "API documentation with Swagger UI",
-    ],
-    status: "completed",
-    featured: false,
-    icon: Clipboard,
-    color: "data-secondary",
-    gradient: "from-data-secondary/20 to-data-secondary/5",
-  },
+
 ];
 
 export const getProjectBySlug = (slug: string) =>

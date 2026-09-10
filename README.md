@@ -75,8 +75,3 @@ Then deploy the contents of the `dist` directory.
 - `src/lib/` - utility functions and hooks
 - `public/` - static assets
 
-## Notes
-
-- Update project content in `src/data/projects.ts` and relevant components under `src/components/`.
-- Tailwind configuration is located in `tailwind.config.ts`.
-- Vite configuration is located in `vite.config.ts`.

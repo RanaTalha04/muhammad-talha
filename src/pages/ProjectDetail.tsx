@@ -150,7 +150,7 @@ const ProjectDetail = () => {
                   className="bg-gradient-primary hover:shadow-glow transition-all duration-300"
                   onClick={() => window.open(project.url, "_blank")}
                 >
-                  View on GitHub
+                  {project.linkLabel || "View on GitHub"}
                   <ExternalLink className="ml-2" size={16} />
                 </Button>
               )}

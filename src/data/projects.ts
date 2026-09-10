@@ -7,6 +7,7 @@ import {
   Clipboard,
   Bot,
   Book,
+  MessageSquareText,
   type LucideIcon,
 } from "lucide-react";
 
@@ -16,6 +17,7 @@ export interface Project {
   slug: string;
   title: string;
   url?: string;
+  linkLabel?: string;
   platform: string;
   role: string;
   tools: string[];
@@ -31,6 +33,41 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: "lecture-chat",
+    title: "Lecture Chat",
+    url: "https://lecture-chat.onrender.com/",
+    linkLabel: "Open Live App",
+    platform: "RAG Application",
+    role: "AI Engineer",
+    tools: [
+      "Python",
+      "FastAPI",
+      "LangChain",
+      "ChromaDB",
+      "PyMuPDF",
+      "Groq",
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
+    description:
+      "A lightweight PDF-based RAG application for querying lecture notes and study materials with semantic search.",
+    longDescription:
+      "Built and deployed a PDF-based retrieval-augmented generation application for querying lecture notes and study materials. The system ingests PDFs, chunks their text, creates embeddings, and uses ChromaDB for vector similarity search with source file and page metadata for grounded retrieval. A FastAPI backend provides PDF upload, indexing, retrieval, and chat endpoints, while Groq generates context-grounded answers.",
+    highlights: [
+      "PDF ingestion and text chunking with PyMuPDF",
+      "Semantic search with LangChain embeddings and ChromaDB",
+      "Source file and page metadata for grounded retrieval",
+      "FastAPI endpoints for upload, indexing, retrieval, and chat",
+      "Deployed live at lecture-chat.onrender.com",
+    ],
+    status: "completed",
+    featured: true,
+    icon: MessageSquareText,
+    color: "data-ml",
+    gradient: "from-data-ml/20 to-data-ml/5",
+  },
   {
   slug: "next-gen-ai-desktop-assistant",
   title: "Next-Gen AI Desktop Assistant",
@@ -148,7 +185,7 @@ export const projects: Project[] = [
       "Validated request/response schemas with Pydantic",
     ],
     status: "completed",
-    featured: true,
+    featured: false,
     icon: Brain,
     color: "data-secondary",
     gradient: "from-data-secondary/20 to-data-secondary/5",
@@ -201,7 +238,7 @@ export const projects: Project[] = [
       "Pipeline combining DistilBERT + M2M100",
     ],
     status: "completed",
-    featured: true,
+    featured: false,
     icon: Brain,
     color: "data-tertiary",
     gradient: "from-data-tertiary/20 to-data-tertiary/5",
@@ -224,7 +261,7 @@ export const projects: Project[] = [
       "Trained on Google Colab GPU runtime",
     ],
     status: "completed",
-    featured: true,
+    featured: false,
     icon: Languages,
     color: "data-tertiary",
     gradient: "from-data-tertiary/20 to-data-tertiary/5",

@@ -42,7 +42,7 @@ const Resume = () => {
                 asChild
                 className="bg-gradient-primary hover:shadow-glow transition-all duration-300 text-base px-8 py-6"
               >
-                <a href={"/resumes/Muhammad_Talha_Resume.pdf"} download>
+                <a href={"/resumes/Muhammad_Talha_Resume_ai.pdf"} download>
                   <Download className="mr-2" size={18} />
                   Download PDF
                 </a>
@@ -52,7 +52,7 @@ const Resume = () => {
                 variant="outline"
                 className="border-border hover:border-primary transition-smooth text-base px-8 py-6"
               >
-                <a href={"/resumes/Muhammad_Talha_Resume.pdf"} target="_blank" rel="noopener noreferrer">
+                <a href={"/resumes/Muhammad_Talha_Resume_ai.pdf"} target="_blank" rel="noopener noreferrer">
                   <Eye className="mr-2" size={18} />
                   View Online
                 </a>

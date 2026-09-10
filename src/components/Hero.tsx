@@ -46,7 +46,7 @@ const Hero = () => {
                 variant="outline"
                 className="border-border hover:border-primary transition-smooth text-lg px-8 py-6"
               >
-                <a href="#" download>
+                <a href="/resumes/Muhammad_Talha_Resume_ai.pdf" target="_blank" rel="noopener noreferrer" download>
                   <Download className="mr-2" size={20} />
                   Download Resume
                 </a>

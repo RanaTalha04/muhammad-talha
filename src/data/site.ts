@@ -5,7 +5,7 @@ export const site = {
   url: "https://muhammad-talha.lovable.app",
   title: "Machine Learning Engineer",
   location: "Pakistan · open to remote",
-  email: "muhammadtalhashahid2005@gmail.com",
+  email: "rm.talha2005@gmail.com",
   github: { url: "https://github.com/RanaTalha04", handle: "RanaTalha04" },
   linkedin: { url: "https://www.linkedin.com/in/muhammadtaalhaa/", handle: "muhammadtaalhaa" },
   resume: {

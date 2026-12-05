@@ -57,11 +57,11 @@ const Hero = () => (
             <img
               src={profilePhoto}
               alt="Portrait of Muhammad Talha"
-              width={450}
-              height={800}
+              width={720}
+              height={900}
               fetchPriority="high"
               decoding="async"
-              className="h-full w-full object-cover object-[center_22%]"
+              className="h-full w-full object-cover"
             />
           </div>
           <figcaption className="label mt-3 flex justify-between">

@@ -19,6 +19,6 @@
 - [Urdu-to-English Machine Translation](/projects/urdu-english-translation): M2M100 translation pipeline reaching BLEU 57 on a subtitle corpus.
 
 ## Contact
-- Email: muhammadtalhashahid2005@gmail.com
+- Email: rm.talha2005@gmail.com
 - GitHub: https://github.com/RanaTalha04
 - LinkedIn: https://www.linkedin.com/in/muhammadtaalhaa/

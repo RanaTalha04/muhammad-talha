@@ -1,16 +1,16 @@
 # Muhammad Talha
 
-> Portfolio of Muhammad Talha, a Machine Learning Engineer and Computer Science graduate building ML pipelines, NLP systems, RAG applications, and FastAPI services with Python.
+> Portfolio of Muhammad Talha, an AI Engineer and Computer Science graduate building ML pipelines, NLP systems, RAG applications, and FastAPI services with Python.
 
 ## Pages
 - [Home](/): About, experience, featured projects, skills, resume, and contact.
 - [All Projects](/projects): Complete list of projects.
-- [Resume (PDF)](/resumes/Muhammad_Talha_Resume_ai.pdf)
+- [Resume (PDF)](/resumes/Muhammad_Talha_Resume.pdf)
 
 ## Projects
 - [Lecture Chat](/projects/lecture-chat): PDF-based RAG app for querying lecture notes with FastAPI, LangChain, ChromaDB, and Groq.
-- [Next-Gen AI Desktop Assistant](/projects/next-gen-ai-desktop-assistant): Offline voice-and-text desktop assistant built with Vosk, NLTK, and PySide6.
-- [Customer Service Draft Agent with Approval Gate](/projects/customer-service-draft-agent-with-approval-gate): Local-LLM reply drafting via Ollama with a human approval step.
+- [Next-Gen AI Desktop Assistant](/projects/next-gen-ai-desktop-assistant): Final year project. Offline voice-and-text desktop assistant on local LLMs (Ollama, Gemma 3) with ChromaDB memory.
+- [AI Support Draft Agent](/projects/customer-service-draft-agent-with-approval-gate): CLI prototype drafting support replies with a local LLM (Llama 3.2) behind a human approval gate.
 - [Clinical Risk Classification System](/projects/clinical-risk-classification): Supervised ML pipeline classifying cardiovascular risk from clinical features.
 - [Student Performance Predictor](/projects/student-performance-predictor): Final-grade regression model served through FastAPI.
 - [Insurance Premium Category Predictor](/projects/insurance-premium-predictor): FastAPI + Docker inference service for Random Forest premium prediction.

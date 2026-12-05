@@ -45,7 +45,7 @@ const Hero = () => (
           <p className="label mt-10 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-2">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Open to AI/ML opportunities
+              Open to AI engineering roles
             </span>
             <span aria-hidden>/</span>
             <span>{site.location}</span>

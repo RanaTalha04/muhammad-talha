@@ -3,13 +3,13 @@ export const site = {
   name: "Muhammad Talha",
   /** Public site origin, no trailing slash. Also update index.html, sitemap.xml and robots.txt. */
   url: "https://muhammad-talha.lovable.app",
-  title: "Machine Learning Engineer",
-  location: "Pakistan · open to remote",
+  title: "AI Engineer",
+  location: "Lahore, Pakistan · open to remote",
   email: "rm.talha2005@gmail.com",
   github: { url: "https://github.com/RanaTalha04", handle: "RanaTalha04" },
   linkedin: { url: "https://www.linkedin.com/in/muhammadtaalhaa/", handle: "muhammadtaalhaa" },
   resume: {
-    path: "/resumes/Muhammad_Talha_Resume_ai.pdf",
+    path: "/resumes/Muhammad_Talha_Resume.pdf",
     downloadName: "Muhammad_Talha_Resume.pdf",
   },
 } as const;

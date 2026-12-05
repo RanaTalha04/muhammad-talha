@@ -136,7 +136,18 @@ const Contact = () => {
                 </li>
               ))}
             </ul>
-            <p className="label mt-6">{site.location} · open to new opportunities</p>
+            <p className="mt-6 leading-relaxed text-muted-foreground">
+              Best reached by{" "}
+              <a className="text-link text-foreground" href={`mailto:${site.email}`}>
+                email
+              </a>{" "}
+              or WhatsApp. My number is on my{" "}
+              <a className="text-link text-foreground" href={site.resume.path} target="_blank" rel="noopener noreferrer">
+                resume
+              </a>
+              .
+            </p>
+            <p className="label mt-4">{site.location}</p>
           </div>
 
           <form noValidate onSubmit={onSubmit} className="space-y-5 lg:col-span-7" aria-describedby="contact-status">

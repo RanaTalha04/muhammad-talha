@@ -75,12 +75,18 @@ const ProjectCard = ({ project, index, headingLevel: Heading = "h3", className }
             rel="noopener noreferrer"
             className="relative z-10 inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-primary"
             aria-label={`${externalLabel}: ${project.title} (opens in a new tab)`}
+            aria-describedby={project.linkNote ? `${project.slug}-link-note` : undefined}
           >
             {externalLabel}
             <ArrowUpRight size={15} aria-hidden />
           </a>
         )}
       </div>
+      {project.url && project.linkNote && (
+        <p id={`${project.slug}-link-note`} className="mt-3 text-right text-xs leading-snug text-muted-foreground">
+          {project.linkNote}
+        </p>
+      )}
     </article>
   );
 };

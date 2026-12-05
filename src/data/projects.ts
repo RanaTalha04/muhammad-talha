@@ -7,6 +7,8 @@ export interface Project {
   url?: string;
   /** Label for `url`; defaults to "GitHub". */
   linkLabel?: string;
+  /** Short caveat shown with the link, e.g. slow free hosting. */
+  linkNote?: string;
   platform: string;
   role: string;
   tools: string[];
@@ -26,6 +28,7 @@ export const projects: Project[] = [
     title: "Lecture Chat",
     url: "https://lecture-chat.onrender.com/",
     linkLabel: "Live app",
+    linkNote: "Free hosting, so the first load can take up to a minute.",
     platform: "RAG Application",
     role: "AI Engineer",
     tools: ["Python", "FastAPI", "LangChain", "ChromaDB", "PyMuPDF", "Groq", "HTML", "CSS", "JavaScript"],
@@ -39,6 +42,25 @@ export const projects: Project[] = [
       "Source file and page metadata for grounded retrieval",
       "FastAPI endpoints for upload, indexing, retrieval, and chat",
       "Deployed live at lecture-chat.onrender.com",
+    ],
+    status: "completed",
+    featured: true,
+  },
+  {
+    slug: "sentiment-analysis-pakistani-dramas",
+    title: "Sentiment Analysis on Pakistani Drama Subtitles",
+    url: "https://github.com/RanaTalha04/Bilingual-Sentiment-Analysis-Urdu-English",
+    platform: "NLP",
+    role: "Data Scientist",
+    tools: ["Python", "NLP", "Transformers", "DistilBERT", "M2M100", "Pandas", "NumPy"],
+    description:
+      "English and Urdu sentiment models trained on 160K+ Pakistani drama subtitles, reaching 81% and 80% accuracy.",
+    longDescription:
+      "Built multilingual sentiment analysis models on 160K+ Pakistani drama subtitles. Labeled 73K+ English and Urdu sentences using DistilBERT and M2M100, achieving 81% accuracy for English and 80% for Urdu.",
+    highlights: [
+      "160K+ subtitles processed",
+      "81% accuracy (English), 80% (Urdu)",
+      "Pipeline combining DistilBERT + M2M100",
     ],
     status: "completed",
     featured: true,
@@ -118,7 +140,7 @@ export const projects: Project[] = [
       "Train and evaluate a regression model for final grade estimation",
     ],
     status: "completed",
-    featured: true,
+    featured: false,
   },
   {
     slug: "insurance-premium-predictor",
@@ -158,37 +180,19 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    slug: "sentiment-analysis-pakistani-dramas",
-    title: "Sentiment Analysis on Pakistani Drama Subtitles",
-    url: "https://github.com/RanaTalha04/Bilingual-Sentiment-Analysis-Urdu-English",
-    platform: "NLP",
-    role: "Data Scientist",
-    tools: ["Python", "NLP", "Transformers", "DistilBERT", "M2M100", "Pandas", "NumPy"],
-    description: "Multilingual sentiment analysis on 160K+ Pakistani drama subtitles.",
-    longDescription:
-      "Built multilingual sentiment analysis models on 160K+ Pakistani drama subtitles. Labeled 73K+ English and Urdu sentences using DistilBERT and M2M100, achieving 81% accuracy for English and 80% for Urdu.",
-    highlights: [
-      "160K+ subtitles processed",
-      "81% accuracy (English), 80% (Urdu)",
-      "Pipeline combining DistilBERT + M2M100",
-    ],
-    status: "completed",
-    featured: false,
-  },
-  {
     slug: "urdu-english-translation",
     title: "Urdu-to-English Machine Translation",
     url: "https://github.com/RanaTalha04/Urdu-English-NLP-Translation",
     platform: "NLP",
     role: "NLP Engineer",
-    tools: ["M2M100", "Python", "PyTorch", "Google Colab"],
+    tools: ["M2M100", "Python", "PyTorch", "Kaggle"],
     description: "Translation pipeline using Facebook's M2M100 on 160K+ subtitles.",
     longDescription:
       "Implemented a translation pipeline using Facebook's M2M100 on 160K+ subtitles, achieving a BLEU score of 57 for high-quality translations.",
     highlights: [
       "BLEU score of 57",
       "Fine-tuned M2M100 on subtitle corpus",
-      "Trained on Google Colab GPU runtime",
+      "Trained on a Kaggle GPU runtime",
     ],
     status: "completed",
     featured: false,

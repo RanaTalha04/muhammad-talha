@@ -2,7 +2,7 @@
 export const site = {
   name: "Muhammad Talha",
   /** Public site origin, no trailing slash. Also update index.html, sitemap.xml and robots.txt. */
-  url: "https://muhammad-talha.lovable.app",
+  url: "https://talhashahid.netlify.app",
   title: "AI Engineer",
   location: "Lahore, Pakistan · open to remote",
   email: "rm.talha2005@gmail.com",
@@ -12,6 +12,12 @@ export const site = {
     path: "/resumes/Muhammad_Talha_Resume.pdf",
     downloadName: "Muhammad_Talha_Resume.pdf",
   },
+  /**
+   * GoatCounter site code for free, cookie-free visitor stats.
+   * Sign up at https://www.goatcounter.com, then put your code here,
+   * e.g. "talhashahid" for talhashahid.goatcounter.com. Empty = disabled.
+   */
+  goatcounterCode: "" as string,
 } as const;
 
 export const navSections = [

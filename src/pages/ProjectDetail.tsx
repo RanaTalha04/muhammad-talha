@@ -140,13 +140,25 @@ const ProjectDetail = () => {
               </div>
             </dl>
               {project.url && (
-                <Button asChild size="lg" className="h-12 w-full px-6">
-                  <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    {linkLabel}
-                    <ArrowUpRight aria-hidden />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </Button>
+                <div>
+                  <Button asChild size="lg" className="h-12 w-full px-6">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby={project.linkNote ? "project-link-note" : undefined}
+                    >
+                      {linkLabel}
+                      <ArrowUpRight aria-hidden />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </Button>
+                  {project.linkNote && (
+                    <p id="project-link-note" className="mt-2 text-sm text-muted-foreground">
+                      {project.linkNote}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           </aside>

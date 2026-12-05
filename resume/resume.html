@@ -1,0 +1,340 @@
+<!doctype html>
+<!--
+  Resume source. To export a new PDF:
+    1. Open this file in Chrome.
+    2. Print (Ctrl+P), Destination "Save as PDF", Paper size A4,
+       Margins "None", and tick "Background graphics".
+    3. Save over public/resumes/Muhammad_Talha_Resume.pdf.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Muhammad Talha · Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=block"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: #fff;
+      }
+      body {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 9mm 12mm 8mm;
+        font-family: "Roboto", Arial, sans-serif;
+        font-size: 9.8pt;
+        line-height: 1.24;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a {
+        color: #0b2fa8;
+        text-decoration: none;
+      }
+
+      header {
+        text-align: center;
+      }
+      h1 {
+        font-size: 21pt;
+        font-weight: 400;
+        font-variant: small-caps;
+        letter-spacing: 0.01em;
+        line-height: 1.1;
+      }
+      .role {
+        margin-top: 2pt;
+      }
+      .contact {
+        margin-top: 3pt;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0 7pt;
+      }
+      .contact span.sep {
+        color: #000;
+      }
+      .contact .item {
+        display: inline-flex;
+        align-items: center;
+        gap: 4pt;
+      }
+      .contact svg {
+        width: 11pt;
+        height: 11pt;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .contact .item:not(a) {
+        color: #000;
+      }
+
+      section {
+        margin-top: 5pt;
+      }
+      h2 {
+        font-size: 10pt;
+        font-weight: 400;
+        font-variant: small-caps;
+        letter-spacing: 0.02em;
+        border-bottom: 0.8pt solid #000;
+        padding-bottom: 1pt;
+        margin-bottom: 3pt;
+      }
+      .indent {
+        padding-left: 12pt;
+      }
+
+      ul {
+        padding-left: 22pt;
+      }
+      li {
+        margin-top: 0.5pt;
+      }
+      .skills p {
+        margin-top: 0.5pt;
+      }
+
+      .project {
+        margin-top: 3pt;
+        padding-left: 18pt;
+      }
+      .project:first-of-type {
+        margin-top: 0;
+      }
+      .project-title {
+        font-size: 10.2pt;
+      }
+      .project ul {
+        padding-left: 22pt;
+      }
+
+      .entry {
+        margin-top: 4pt;
+        padding-left: 12pt;
+      }
+      .entry:first-of-type {
+        margin-top: 0;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+      }
+      .entry ul {
+        padding-left: 22pt;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Muhammad Talha</h1>
+      <p class="role">AI Engineer</p>
+      <p class="contact">
+        <a class="item" href="tel:+92-325-6921569">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+          +92-325-6921569
+        </a>
+        <span class="sep">|</span>
+        <a class="item" href="mailto:rm.talha2005@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          rm.talha2005@gmail.com
+        </a>
+        <span class="sep">|</span>
+        <span class="item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Lahore, Pakistan
+        </span>
+        <span class="sep">|</span>
+        <a class="item" href="https://www.linkedin.com/in/muhammadtaalhaa/">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect width="4" height="12" x="2" y="9" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          LinkedIn
+        </a>
+        <span class="sep">|</span>
+        <a class="item" href="https://github.com/RanaTalha04">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+            />
+            <path d="M9 18c-4.51 2-5-2-7-2" />
+          </svg>
+          GitHub
+        </a>
+        <span class="sep">|</span>
+        <a class="item" href="https://talhashahid.netlify.app/">Portfolio</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p class="indent">
+        Computer Science graduate with hands-on experience in machine learning, NLP, and Generative AI. Builds and
+        tests ML models in Python and Scikit-learn, creates LLM and RAG applications, and deploys models as REST APIs
+        with FastAPI and Docker. Open to software, AI, and data roles.
+      </p>
+    </section>
+
+    <section class="skills">
+      <h2>Technical Skills</h2>
+      <div class="indent">
+        <p><b>Programming Languages</b>: Python, SQL, C/C++, HTML, CSS</p>
+        <p>
+          <b>AI/ML Frameworks</b>: Scikit-learn, PyTorch, Transformers, NLP, LangChain, Hugging Face, Computer Vision
+        </p>
+        <p><b>Vector Databases &amp; Search</b>: FAISS, ChromaDB, RAG</p>
+        <p><b>Backend &amp; APIs</b>: FastAPI, REST APIs, Pydantic</p>
+        <p><b>Data Processing</b>: NumPy, Pandas, Matplotlib, Seaborn, OpenCV</p>
+        <p><b>DevOps &amp; Tools</b>: Git, Docker, Linux, VS Code, PostgreSQL, Jira, Postman</p>
+        <p><b>Soft Skills</b>: Communication, Customer Support, Analytical Problem Solving, Teamwork, Eager to Learn</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="project">
+        <a class="project-title" href="https://lecture-chat.onrender.com/">Lecture Chat</a>
+        <ul>
+          <li>
+            Implemented PDF ingestion, text chunking, embeddings, and vector similarity search with LangChain and
+            ChromaDB, with source file and page metadata for grounded retrieval.
+          </li>
+          <li>
+            Developed a FastAPI backend with PDF upload, indexing, retrieval, and chat endpoints, and integrated Groq
+            for context-grounded answer generation.
+          </li>
+          <li><b>Tools</b>: Python, FastAPI, LangChain, ChromaDB, PyMuPDF, Groq, HTML, CSS, JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <a class="project-title" href="https://github.com/RanaTalha04/Insurance_premium_category_predictor"
+          >Insurance Premium Category Predictor</a
+        >
+        <ul>
+          <li>Built an end-to-end machine learning pipeline for insurance premium category prediction.</li>
+          <li>Developed and deployed a REST API using FastAPI and Docker for scalable inference.</li>
+          <li>Implemented structured logging, preprocessing pipelines, and error handling for production readiness.</li>
+          <li><b>Tools</b>: FastAPI, Docker, Scikit-learn, Python, Linux</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <a class="project-title" href="https://github.com/RanaTalha04/GemServe"
+          >Next-Gen AI Desktop Assistant (Final Year Project)</a
+        >
+        <ul>
+          <li>Developed an offline AI desktop assistant supporting voice and text interactions using local LLMs.</li>
+          <li>
+            Implemented modular task execution, file management, application and system control, and conversational
+            workflows.
+          </li>
+          <li>
+            Integrated long-term memory with ChromaDB to enable context-aware conversations while preserving user
+            privacy.
+          </li>
+          <li><b>Tools</b>: Python, Ollama, Gemma 3, ChromaDB, PySide6, WhisperFlow, NLTK</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <a
+          class="project-title"
+          href="https://github.com/RanaTalha04/Customer-Service-Draft-Agent-with-Approval-Gate"
+          >AI Support Draft Agent</a
+        >
+        <ul>
+          <li>Built an interactive CLI prototype demonstrating a safe, draft-first automated workflow for customer support.</li>
+          <li>
+            Developed modular classification logic to categorize incoming buyer issues and generate context-aware
+            professional responses.
+          </li>
+          <li>
+            Enforced a strict human approval gate within the application flow to review, accept, or reject LLM drafts
+            prior to execution.
+          </li>
+          <li><b>Tools</b>: Python, Ollama, Llama 3.2, Structured Output, CLI</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="entry">
+        <div class="row"><b>UBL (United Bank Limited)</b><span>Lahore, Pakistan</span></div>
+        <div class="row"><i>Customer Service Representative</i><span>Oct 2026 - Present</span></div>
+        <ul>
+          <li>Customer-facing banking role, held while transitioning into AI engineering.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="row"><b>Machine Learning 1</b><span>Lahore, Pakistan</span></div>
+        <div class="row"><i>Data Science Trainee</i><span>Jun 2026 - Jul 2026</span></div>
+        <ul>
+          <li>
+            Engineered an end-to-end predictive system using <b>Python</b> and <b>Scikit-learn</b> on the
+            <b>Heart Disease dataset</b> to classify patient clinical risk.
+          </li>
+          <li>
+            Benchmarked multiple classification algorithms including <b>Logistic Regression</b>, <b>SVM</b>,
+            <b>KNN</b>, <b>Decision Trees</b>, and <b>Naive Bayes</b>.
+          </li>
+          <li>
+            Optimized the best <b>Logistic Regression</b> model to achieve <b>87% accuracy</b> and an
+            <b>88% F1-score</b>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="row"><span><b>University of Engineering and Technology</b>, Lahore</span><span>2022 - 2026</span></div>
+        <div class="row"><b>BS in Computer Science</b></div>
+        <ul>
+          <li>
+            <b>Coursework:</b> Databases, Machine Learning, Data Science, NLP, Artificial Intelligence, Data Structures,
+            Object-Oriented Programming
+          </li>
+        </ul>
+      </div>
+    </section>
+  </body>
+</html>

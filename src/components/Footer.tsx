@@ -1,26 +1,39 @@
-import { Heart } from "lucide-react";
+import { ArrowUp } from "lucide-react";
+import { site } from "@/data/site";
 
-const Footer = () => {
-  return (
-    <footer className="border-t border-border bg-background/80 backdrop-blur-md">
-      <div className="container mx-auto px-6 py-8">
-        <div className="flex justify-center">
-          <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-            <span>© 2025 Muhammad Talha</span>
-            <span>•</span>
-            <span>Data Scientist & Machine Learning</span>
-          </div>
-          
-        </div>
-        
-        <div className="mt-4 pt-4 border-t border-border text-center">
-          <p className="text-xs text-muted-foreground">
-           Designed and Developed by Muhammad Talha
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-};
+const links = [
+  { label: "Email", href: `mailto:${site.email}`, external: false },
+  { label: "GitHub", href: site.github.url, external: true },
+  { label: "LinkedIn", href: site.linkedin.url, external: true },
+];
+
+const Footer = () => (
+  <footer className="border-t border-border">
+    <div className="shell flex flex-col gap-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
+      <p>
+        © {new Date().getFullYear()} {site.name}
+      </p>
+      <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {links.map((l) => (
+          <li key={l.label}>
+            <a
+              href={l.href}
+              className="transition-colors hover:text-foreground"
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {l.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#home" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
+            Back to top
+            <ArrowUp size={14} aria-hidden />
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+);
 
 export default Footer;

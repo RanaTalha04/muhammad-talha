@@ -1,226 +1,188 @@
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import emailjs from "@emailjs/browser";
+import { ArrowUpRight, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import SectionHeading from "@/components/SectionHeading";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Github, Linkedin, ArrowRight, MapPin, Clock, Send } from "lucide-react";
-import emailjs from '@emailjs/browser';
-import { useState } from "react";
+import { site } from "@/data/site";
+
+// EmailJS identifiers. The public key is meant to be exposed in the browser.
+const EMAILJS = {
+  serviceId: "service_35l4zvu",
+  templateId: "template_4bbdqll",
+  publicKey: "2WyX8kGZveLJGiwx_",
+};
+
+const channels = [
+  { label: "Email", value: site.email, href: `mailto:${site.email}`, external: false },
+  { label: "LinkedIn", value: site.linkedin.handle, href: site.linkedin.url, external: true },
+  { label: "GitHub", value: site.github.handle, href: site.github.url, external: true },
+];
+
+type Fields = { name: string; email: string; message: string };
+type Errors = Partial<Record<keyof Fields, string>>;
+type Status = "idle" | "sending" | "success" | "error";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validate = (f: Fields): Errors => {
+  const errors: Errors = {};
+  if (!f.name.trim()) errors.name = "Please enter your name.";
+  if (!EMAIL_RE.test(f.email.trim())) errors.email = "Please enter a valid email address.";
+  if (f.message.trim().length < 10) errors.message = "Please write at least a short message (10+ characters).";
+  return errors;
+};
 
 const Contact = () => {
   const { toast } = useToast();
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [fields, setFields] = useState<Fields>({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>("idle");
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFields((f) => ({ ...f, [name]: value }));
+    if (errors[name as keyof Fields]) setErrors((err) => ({ ...err, [name]: undefined }));
+    if (status === "success" || status === "error") setStatus("idle");
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const found = validate(fields);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      const first = Object.keys(found)[0];
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
 
+    setStatus("sending");
     try {
       await emailjs.send(
-        'service_35l4zvu',
-        'template_4bbdqll',
+        EMAILJS.serviceId,
+        EMAILJS.templateId,
         {
-          name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
-          time: new Date().toLocaleString()
+          name: fields.name.trim(),
+          from_email: fields.email.trim(),
+          message: fields.message.trim(),
+          time: new Date().toLocaleString(),
         },
-        '2WyX8kGZveLJGiwx_'
+        EMAILJS.publicKey,
       );
-
+      setStatus("success");
+      setFields({ name: "", email: "", message: "" });
+      toast({ title: "Message sent", description: "Thanks for reaching out. I'll reply soon." });
+    } catch {
+      setStatus("error");
       toast({
-        title: "Message sent successfully!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-      });
-
-      setFormData({ name: '', email: '', message: '' });
-    } catch (error) {
-      toast({
-        title: "Error sending message",
-        description: "Please try again or contact me directly via email.",
+        title: "Message not sent",
+        description: "Something went wrong. Please try again or email me directly.",
         variant: "destructive",
       });
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
-  const contactMethods = [
-    {
-      icon: Mail,
-      title: "Email",
-      description: "Send Email",
-      action: "mailto:muhammadtalhashahid2005@gmail.com",
-      color: "data-primary"
-    },
-    {
-      icon: Linkedin,
-      title: "LinkedIn",
-      description: "Connect professionally",
-      action: "https://www.linkedin.com/in/muhammadtaalhaa/",
-      color: "data-secondary"
-    },
-    {
-      icon: Github,
-      title: "GitHub",
-      description: "View my repositories",
-      action: "https://github.com/RanaTalha04",
-      color: "data-tertiary"
-    }
-  ];
+  const fieldProps = (name: keyof Fields) => ({
+    id: `contact-${name}`,
+    name,
+    value: fields[name],
+    onChange,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `contact-${name}-error` : undefined,
+    className: "bg-card text-base",
+  });
+
+  const fieldError = (name: keyof Fields) =>
+    errors[name] ? (
+      <p id={`contact-${name}-error`} className="mt-1.5 text-sm text-destructive">
+        {errors[name]}
+      </p>
+    ) : null;
+
+  const sending = status === "sending";
 
   return (
-    <section id="contact" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-              Get in <span className="bg-gradient-primary bg-clip-text text-transparent">Touch</span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              I'm looking for entry-level roles, freelance projects, or data-focused projects. If you need help solving a problem, sorting out messy data, or just want to collaborate, let's connect and chat!
-            </p>
-            <div className="w-24 h-1 bg-gradient-primary mx-auto mt-6"></div>
-          </div>
+    <section id="contact" aria-labelledby="contact-title" className="border-t border-border py-24 md:py-32">
+      <div className="shell">
+        <SectionHeading
+          index="06"
+          label="Contact"
+          id="contact-title"
+          title="Let's work on something useful."
+          lede="I'm looking for entry-level AI/ML roles, freelance work, and data-focused projects. If you have a problem to solve or want to collaborate, get in touch."
+        />
 
-          {/* Contact Cards */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {contactMethods.map((method, index) => {
-              const IconComponent = method.icon;
-              return (
-                <div 
-                  key={index}
-                  className="group bg-gradient-card p-8 rounded-2xl shadow-card border border-border hover:shadow-glow hover:scale-105 transition-all duration-500 text-center"
-                >
-                  <div className={`w-16 h-16 bg-gradient-to-br from-${method.color}/20 to-${method.color}/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                    <IconComponent size={32} className={`text-${method.color}`} />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2">{method.title}</h3>
-                  <p className="text-sm text-muted-foreground mb-6">{method.description}</p>
-                  <Button 
-                    variant="outline" 
-                    className="w-full border-border hover:border-primary transition-smooth group-hover:bg-primary group-hover:text-primary-foreground"
-                    onClick={() => window.open(method.action, '_blank')}
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <ul className="border-t border-border">
+              {channels.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group grid grid-cols-[6rem_1fr_auto] items-center gap-4 border-b border-border py-5 transition-colors hover:text-primary"
                   >
-                    Connect
-                    <ArrowRight size={16} className="ml-2" />
-                  </Button>
-                </div>
-              );
-            })}
+                    <span className="label">{c.label}</span>
+                    <span className="truncate font-medium">{c.value}</span>
+                    <ArrowUpRight
+                      size={18}
+                      aria-hidden
+                      className="text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                    />
+                    {c.external && <span className="sr-only">(opens in a new tab)</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="label mt-6">{site.location} · open to new opportunities</p>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-gradient-card p-8 rounded-2xl shadow-card border border-border mb-16">
-            <div className="max-w-2xl mx-auto">
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-bold text-foreground mb-2">Send me a message</h3>
-                <p className="text-muted-foreground">I'll get back to you as soon as possible</p>
+          <form noValidate onSubmit={onSubmit} className="space-y-5 lg:col-span-7" aria-describedby="contact-status">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-name" className="mb-2 block text-sm font-medium">
+                  Name
+                </label>
+                <Input type="text" autoComplete="name" placeholder="Your name" {...fieldProps("name")} />
+                {fieldError("name")}
               </div>
-              
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
-                      Name
-                    </label>
-                    <Input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full"
-                      placeholder="Your full name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
-                      Email
-                    </label>
-                    <Input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full"
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleInputChange}
-                    required
-                    rows={5}
-                    className="w-full"
-                    placeholder="Tell me about your project or opportunity..."
-                  />
-                </div>
-                
-                <div className="text-center">
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="bg-gradient-primary hover:shadow-glow transition-all duration-300 px-8 py-3"
-                  >
-                    {isSubmitting ? 'Sending...' : 'Send Message'}
-                    <Send className="ml-2" size={18} />
-                  </Button>
-                </div>
-              </form>
-            </div>
-          </div>
-
-          {/* Quick Info */}
-          <div className="bg-gradient-card p-8 rounded-2xl shadow-card border border-border">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-data-secondary/20 to-data-secondary/5 rounded-xl flex items-center justify-center">
-                  <MapPin size={24} className="text-data-secondary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground">Location</h4>
-                  <p className="text-sm text-muted-foreground">Pakistan (Remote Available)</p>
-                </div>
-              </div>
-              
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-data-accent/20 to-data-accent/5 rounded-xl flex items-center justify-center">
-                  <Clock size={24} className="text-data-accent" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground">Availability</h4>
-                  <p className="text-sm text-muted-foreground">Open to new opportunities</p>
-                </div>
+              <div>
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium">
+                  Email
+                </label>
+                <Input type="email" autoComplete="email" placeholder="you@example.com" {...fieldProps("email")} />
+                {fieldError("email")}
               </div>
             </div>
-          </div>
+            <div>
+              <label htmlFor="contact-message" className="mb-2 block text-sm font-medium">
+                Message
+              </label>
+              <Textarea rows={6} placeholder="What are you working on?" {...fieldProps("message")} />
+              {fieldError("message")}
+            </div>
 
-          {/* Primary CTA */}
-          
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Button type="submit" size="lg" disabled={sending} className="h-12 px-6">
+                {sending ? <Loader2 className="animate-spin" aria-hidden /> : <Send aria-hidden />}
+                {sending ? "Sending…" : "Send message"}
+              </Button>
+              <p id="contact-status" role="status" aria-live="polite" className="text-sm">
+                {status === "success" && <span className="text-primary">Message sent. Thank you!</span>}
+                {status === "error" && (
+                  <span className="text-destructive">
+                    Couldn't send your message. Please try again or email{" "}
+                    <a className="text-link" href={`mailto:${site.email}`}>
+                      {site.email}
+                    </a>
+                    .
+                  </span>
+                )}
+              </p>
+            </div>
+          </form>
         </div>
       </div>
     </section>

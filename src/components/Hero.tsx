@@ -1,97 +1,85 @@
+import { ArrowDownRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Brain, Rocket, Download } from "lucide-react";
 import profilePhoto from "@/assets/profile-photo.jpg";
+import { site } from "@/data/site";
 
-const Hero = () => {
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+const stack = ["Python", "PyTorch", "Transformers", "LangChain", "ChromaDB", "FastAPI", "Docker"];
 
-  return (
-    <section className="min-h-screen flex items-center pt-20 pb-10">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Side - Content */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <div className="inline-flex items-center space-x-2 bg-secondary px-4 py-2 rounded-full text-sm">
-                <Brain size={16} className="text-primary" />
-                <span>Machine Learning Engineer | Data Scientist</span>
-              </div>
+const Hero = () => (
+  <section id="home" aria-labelledby="hero-title" className="pt-28 md:pt-36">
+    <div className="shell">
+      <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          <p className="label mb-8">Machine Learning · NLP · Generative AI</p>
 
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                Muhammad <span className="bg-gradient-primary bg-clip-text text-transparent">Talha</span>
-                <span className="sr-only"> — Machine Learning Engineer</span>
-              </h1>
+          <h1 id="hero-title" className="text-display font-semibold">
+            {site.name}
+          </h1>
 
-              <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
-                Machine Learning Engineer specializing in Python, Scikit-learn, SQL, and AI-powered applications.
-              </p>
-            </div>
+          <p className="mt-6 max-w-xl text-xl leading-snug text-foreground/90 md:text-2xl">
+            I build machine learning and NLP systems, from model training to{" "}
+            <em className="font-medium not-italic text-primary">RAG applications</em> and FastAPI services.
+          </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                onClick={scrollToContact}
-                className="bg-gradient-primary hover:shadow-glow transition-all duration-300 text-lg px-8 py-6"
-              >
-                Get in Touch
-                <ArrowRight className="ml-2" size={20} />
-              </Button>
-              
-              <Button
-                asChild
-                variant="outline"
-                className="border-border hover:border-primary transition-smooth text-lg px-8 py-6"
-              >
-                <a href="/resumes/Muhammad_Talha_Resume_ai.pdf" target="_blank" rel="noopener noreferrer" download>
-                  <Download className="mr-2" size={20} />
-                  Download Resume
-                </a>
-              </Button>
-            </div>
+          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+            Computer Science graduate working across classical ML, NLP, and Generative AI. Recent work includes a
+            deployed RAG app for lecture notes, an offline voice assistant, and bilingual Urdu-English language
+            models.
+          </p>
 
-            <div className="flex items-center space-x-8 text-sm text-muted-foreground">
-              <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 bg-data-secondary rounded-full animate-pulse"></div>
-                <span>Available for AI/ML opportunities</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <div className="w-2 h-2 bg-data-accent rounded-full"></div>
-                <span>Based in Pakistan</span>
-              </div>
-            </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="h-12 px-6 text-[0.95rem]">
+              <a href="#projects">
+                View projects
+                <ArrowDownRight aria-hidden />
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-12 px-6 text-[0.95rem]">
+              <a href={site.resume.path} download={site.resume.downloadName}>
+                <Download aria-hidden />
+                Download resume
+              </a>
+            </Button>
           </div>
 
-          {/* Right Side - Profile Photo */}
-          <div className="flex justify-center lg:justify-end">
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-primary rounded-full opacity-15 blur-2xl group-hover:opacity-15 transition-opacity duration-500"></div>
-              <div className="relative w-80 h-80 lg:w-96 lg:h-96">
-                <img 
-                  src={profilePhoto}
-                  alt="Muhammad Talha - Machine Learning Developer"
-                  className="w-full h-full object-[center_20%] object-cover rounded-full border-4 border-border shadow-card hover:shadow-glow transition-all duration-500"
-                />
-                <div className="absolute inset-0 rounded-full bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
-              </div>
-
-              {/* Floating Data Elements */}
-              <div className="absolute -top-4 -right-4 bg-gradient-card p-3 rounded-lg shadow-card animate-pulse">
-                <Brain className="text-data-primary" size={24} />
-              </div>
-              
-              <div className="absolute -bottom-4 -left-4 bg-gradient-card p-3 rounded-lg shadow-card animate-pulse delay-1000">
-                <Rocket className="text-data-secondary" size={24} />
-              </div>
-            </div>
-          </div>
+          <p className="label mt-10 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
+              Open to AI/ML opportunities
+            </span>
+            <span aria-hidden>/</span>
+            <span>{site.location}</span>
+          </p>
         </div>
+
+        <figure className="mx-auto w-full max-w-[22rem] lg:col-span-5 lg:mr-0">
+          <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border bg-secondary">
+            <img
+              src={profilePhoto}
+              alt="Portrait of Muhammad Talha"
+              width={450}
+              height={800}
+              fetchPriority="high"
+              decoding="async"
+              className="h-full w-full object-cover object-[center_22%]"
+            />
+          </div>
+          <figcaption className="label mt-3 flex justify-between">
+            <span>{site.name}</span>
+            <span>{site.title}</span>
+          </figcaption>
+        </figure>
       </div>
-    </section>
-  );
-};
+
+      <div className="mt-20 border-y border-border py-5 md:mt-24">
+        <ul aria-label="Core stack" className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-sm text-muted-foreground">
+          {stack.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

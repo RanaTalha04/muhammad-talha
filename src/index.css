@@ -2,66 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Design tokens. All colours are HSL channel triplets so Tailwind can apply
+  opacity modifiers (e.g. bg-primary/10). Light is the default; .dark overrides.
 */
-
 @layer base {
   :root {
-    /* Dark modern portfolio theme */
-    --background: 220 13% 8%;
-    --foreground: 210 40% 98%;
+    --background: 40 30% 97%;
+    --foreground: 220 12% 10%;
 
-    --card: 220 13% 10%;
-    --card-foreground: 210 40% 98%;
+    --card: 40 33% 99%;
+    --card-foreground: 220 12% 10%;
 
-    --popover: 220 13% 10%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 40 33% 99%;
+    --popover-foreground: 220 12% 10%;
 
-    --primary: 210 100% 70%;
-    --primary-foreground: 220 13% 8%;
+    /* Single accent: deep teal */
+    --primary: 174 52% 26%;
+    --primary-foreground: 40 30% 97%;
 
-    --secondary: 220 13% 15%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 40 18% 92%;
+    --secondary-foreground: 220 12% 10%;
 
-    --muted: 220 13% 15%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 40 18% 92%;
+    --muted-foreground: 220 7% 38%;
 
-    --accent: 170 100% 65%;
-    --accent-foreground: 220 13% 8%;
+    --accent: 40 18% 92%;
+    --accent-foreground: 220 12% 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 65% 42%;
+    --destructive-foreground: 40 30% 97%;
 
-    --tertiary: 280 100% 70%;
-    --tertiary-foreground: 220 13% 8%;
+    --border: 40 10% 84%;
+    --input: 40 6% 54%;
+    --ring: 174 52% 26%;
 
-    --border: 220 13% 20%;
-    --input: 220 13% 15%;
-    --ring: 210 100% 70%;
+    --radius: 0.25rem;
 
-    --radius: 0.75rem;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --header-h: 4rem;
+  }
 
-    /* Data visualization inspired colors */
-    --data-primary: 210 100% 70%;
-    --data-secondary: 170 100% 65%;
-    --data-tertiary: 280 100% 70%;
-    --data-accent: 45 100% 65%;
-    --data-ml: 220 15% 60%;
+  .dark {
+    --background: 220 10% 8%;
+    --foreground: 40 20% 92%;
 
-    /* Gradients for modern appeal */
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 70%), hsl(170 100% 65%));
-    --gradient-card: linear-gradient(135deg, hsl(220 13% 10%), hsl(220 13% 12%));
-    --gradient-hero: linear-gradient(135deg, hsl(220 13% 8%), hsl(220 13% 12%));
+    --card: 220 9% 10%;
+    --card-foreground: 40 20% 92%;
 
-    /* Shadows with data theme colors */
-    --shadow-primary: 0 10px 30px -10px hsl(210 100% 70% / 0.3);
-    --shadow-card: 0 4px 20px -4px hsl(220 13% 5% / 0.5);
-    --shadow-glow: 0 0 40px hsl(210 100% 70% / 0.2);
+    --popover: 220 9% 10%;
+    --popover-foreground: 40 20% 92%;
 
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --primary: 172 45% 58%;
+    --primary-foreground: 220 10% 8%;
+
+    --secondary: 220 8% 14%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 220 8% 14%;
+    --muted-foreground: 220 6% 64%;
+
+    --accent: 220 8% 14%;
+    --accent-foreground: 40 20% 92%;
+
+    --destructive: 0 70% 62%;
+    --destructive-foreground: 220 10% 8%;
+
+    --border: 220 8% 20%;
+    --input: 220 6% 42%;
+    --ring: 172 45% 58%;
   }
 }
 
@@ -70,7 +79,62 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--header-h);
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page-width wrapper used by every section */
+  .shell {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Small monospace label: section numbers, dates, metadata */
+  .label {
+    @apply font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground;
+  }
+
+  /* Technology tag */
+  .tag {
+    @apply inline-flex items-center rounded-sm border border-border px-2 py-0.5 font-mono text-xs leading-5 text-muted-foreground;
+  }
+
+  /* Inline text link with an underline that picks up the accent on hover */
+  .text-link {
+    @apply underline decoration-border decoration-1 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary;
   }
 }

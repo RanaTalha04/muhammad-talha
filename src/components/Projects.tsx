@@ -1,130 +1,154 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, ArrowRight } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import SectionHeading from "@/components/SectionHeading";
+import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
+import { cn } from "@/lib/utils";
+
+const featured = projects.filter((p) => p.featured);
+
+const usePrefersReducedMotion = () => {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return reduced;
+};
+
+const controlButton =
+  "inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-foreground/40 hover:bg-secondary disabled:pointer-events-none disabled:opacity-35";
 
 const Projects = () => {
-  const navigate = useNavigate();
-  const featured = projects.filter((p) => p.featured);
+  const [api, setApi] = useState<CarouselApi>();
+  const [selected, setSelected] = useState(0);
+  const [snapCount, setSnapCount] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+
+  // Keep counter, dots and button state in sync with Embla. The number of
+  // snap points changes with the breakpoint (1, 2 or 3 cards visible), so
+  // it is re-read on every reInit.
+  useEffect(() => {
+    if (!api) return;
+    const sync = () => {
+      setSelected(api.selectedScrollSnap());
+      setSnapCount(api.scrollSnapList().length);
+      setCanPrev(api.canScrollPrev());
+      setCanNext(api.canScrollNext());
+    };
+    sync();
+    api.on("select", sync).on("reInit", sync);
+    return () => {
+      api.off("select", sync).off("reInit", sync);
+    };
+  }, [api]);
+
+  const goTo = useCallback((i: number) => api?.scrollTo(i, reducedMotion), [api, reducedMotion]);
+  const prev = useCallback(() => goTo(selected - 1), [goTo, selected]);
+  const next = useCallback(() => goTo(selected + 1), [goTo, selected]);
+
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
-    <section id="projects" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-              Featured{" "}
-              <span className="bg-gradient-primary bg-clip-text text-transparent">
-                Projects
-              </span>
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Show-casing data-driven solutions that transform insights into impact. 
+    <section id="projects" aria-labelledby="projects-title" className="border-t border-border py-24 md:py-32">
+      <div className="shell">
+        <SectionHeading
+          index="03"
+          label="Selected work"
+          id="projects-title"
+          title="Featured projects."
+          lede="Retrieval, language models, and machine learning systems, each with source code or a live demo."
+        >
+          <div className="flex shrink-0 items-center gap-4 md:pb-1">
+            <p className="label whitespace-nowrap tabular-nums" aria-live="polite" aria-atomic="true">
+              <span className="sr-only">Showing position </span>
+              <span className="text-foreground">{pad(selected + 1)}</span>
+              <span aria-hidden> / </span>
+              <span className="sr-only"> of </span>
+              {pad(Math.max(snapCount, 1))}
             </p>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Click on any project to see the detail.
-            </p>
-            <div className="w-24 h-1 bg-gradient-primary mx-auto mt-6"></div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                className={controlButton}
+                onClick={prev}
+                disabled={!canPrev}
+                aria-controls="project-carousel"
+                aria-label="Previous projects"
+              >
+                <ArrowLeft size={17} aria-hidden />
+              </button>
+              <button
+                type="button"
+                className={controlButton}
+                onClick={next}
+                disabled={!canNext}
+                aria-controls="project-carousel"
+                aria-label="Next projects"
+              >
+                <ArrowRight size={17} aria-hidden />
+              </button>
+            </div>
           </div>
+        </SectionHeading>
 
-          {/* Projects Grid */}
-          <div className="grid md:grid-cols-2 gap-8">
-            {featured.map((project) => {
-              const IconComponent = project.icon;
-              return (
-                <Card
-                  key={project.slug}
-                  onClick={() => navigate(`/projects/${project.slug}`)}
-                  className="group bg-gradient-card border-border hover:shadow-glow hover:scale-[1.02] transition-all duration-500 overflow-hidden cursor-pointer"
+        <Carousel
+          id="project-carousel"
+          setApi={setApi}
+          opts={{ align: "start", containScroll: "trimSnaps", loop: false, duration: 28 }}
+          aria-label="Featured projects"
+        >
+          <CarouselContent className="-ml-5">
+            {featured.map((project, i) => (
+              <CarouselItem
+                key={project.slug}
+                aria-label={`${i + 1} of ${featured.length}`}
+                className="basis-[88%] pl-5 sm:basis-[70%] md:basis-1/2 xl:basis-1/3"
+              >
+                <ProjectCard project={project} index={i} />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+
+        <div className="mt-8 flex flex-col-reverse items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+          {snapCount > 1 ? (
+            <div className="flex items-center gap-1" role="group" aria-label="Choose slide">
+              {Array.from({ length: snapCount }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                  aria-current={i === selected ? "true" : undefined}
+                  className="group/dot flex h-8 items-center px-1"
                 >
-                  <CardContent className="p-8">
-                <div className="flex items-start justify-between mb-6">
-                      <div
-                        className={`w-14 h-14 bg-gradient-to-br ${project.gradient} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
-                      >
-                        <IconComponent size={28} className={`text-${project.color}`} />
-                      </div>
-                      <span
-                        className={`px-3 py-1 text-xs rounded-full border border-border capitalize ${
-                          project.status === "working"
-                            ? "bg-data-accent/10 text-data-accent"
-                            : "bg-secondary text-secondary-foreground"
-                        }`}
-                      >
-                        {project.status === "working" ? "In Progress" : "Completed"}
-                      </span>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="text-xl font-bold text-foreground mb-2">
-                          {project.title}
-                        </h3>
-                        <div className="flex items-center space-x-2 mb-3">
-                          <span className="text-sm text-muted-foreground">
-                            {project.role}
-                          </span>
-                          <span className="text-muted-foreground">•</span>
-                          <span className={`text-sm font-medium text-${project.color}`}>
-                            {project.platform}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {project.description}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="px-3 py-1 bg-secondary text-secondary-foreground text-xs rounded-full border border-border"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500 pointer-events-none"></div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-
-          {/* Show All Projects */}
-          <div className="text-center mt-12">
-            <Button
-              asChild
-              className="bg-gradient-primary hover:shadow-glow transition-all duration-300"
-            >
-              <Link to="/projects">
-                Show All Projects
-                <ArrowRight className="ml-2" size={16} />
-              </Link>
-            </Button>
-          </div>
-
-          {/* Call to Action */}
-          <div className="text-center mt-16">
-            <p className="text-muted-foreground mb-6">
-              Interested in collaboration?
-            </p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                const element = document.getElementById("contact");
-                if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-            >
-              Get In Touch
-              <ExternalLink className="ml-2" size={16} />
-            </Button>
-          </div>
+                  <span
+                    className={cn(
+                      "block h-0.5 rounded-full transition-all",
+                      i === selected ? "w-8 bg-foreground" : "w-4 bg-border group-hover/dot:bg-muted-foreground",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span />
+          )}
+          <Link
+            to="/projects"
+            className="group inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary"
+          >
+            All {projects.length} projects
+            <ArrowRight size={15} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
     </section>

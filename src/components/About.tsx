@@ -1,109 +1,56 @@
-import { Brain, LineChart, BarChart3, Rocket } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
 
-const About = () => {
-  const highlights = [
-    {
-      icon: Brain,
-      title: "Machine Learning",
-      description: "Design and train models to solve real-world problems using Python and ML algorithms."
-    },
-    {
-      icon: LineChart,
-      title: "Data Analysis",
-      description: "Clean, visualize, and interpret datasets to uncover insights and trends that drive decisions."
-    },
-    {
-      icon: BarChart3,
-      title: "Model Deployment",
-      description: "Deploy interactive ML apps using Streamlit and integrate with real-world datasets."
-    },
-    {
-      icon: Rocket,
-      title: "Continuous Learning",
-      description: "Always exploring new techniques  from machine learning to deep learning and AI applications."
-    }
-  ];
+const focusAreas = [
+  {
+    title: "Machine learning",
+    description: "Designing and training models for real-world problems with Python and Scikit-learn.",
+  },
+  {
+    title: "Data analysis",
+    description: "Cleaning, visualising, and interpreting datasets to find the trends that drive decisions.",
+  },
+  {
+    title: "Deployment",
+    description: "Serving models behind FastAPI and Streamlit apps, packaged with Docker.",
+  },
+  {
+    title: "NLP & Generative AI",
+    description: "Transformers, retrieval-augmented generation, and local LLM workflows.",
+  },
+];
 
-  return (
-    <section id="about" className="py-20">
-      <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-6">
-              About <span className="bg-gradient-primary bg-clip-text text-transparent">Me</span>
-            </h2>
-            <div className="w-24 h-1 bg-gradient-primary mx-auto"></div>
-          </div>
+const About = () => (
+  <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
+    <div className="shell">
+      <SectionHeading index="01" label="About" id="about-title" title="From raw data to working software." />
 
-          {/* Main Content */}
-          <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-            <div className="space-y-6">
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Hi! I’m <span className="text-primary font-semibold">Muhammad Talha</span>. I am a Machine Learning enthusiast who loves transforming raw data into smart, real-world solutions.
-              </p>
-
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                From cleaning and engineering features to training and deploying models, I enjoy building projects from the ground up.
-              </p>
-
-              <div className="flex items-center space-x-4 pt-4">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-data-primary rounded-full"></div>
-                  <span className="text-sm">CS Graduate</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-data-secondary rounded-full"></div>
-                  <span className="text-sm">ML Engineer</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Side Stats */}
-            <div className="relative">
-              <div className="bg-gradient-card p-8 rounded-2xl shadow-card border border-border">
-                <div className="text-center space-y-4">
-                  <div className="text-3xl font-bold text-primary">5+</div>
-                  <div className="text-sm text-muted-foreground">Project Completed</div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-border">
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-data-secondary">3</div>
-                    <div className="text-xs text-muted-foreground">ML Pipeline Built</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-data-accent">1</div>
-                    <div className="text-xs text-muted-foreground">Models Deployed</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Highlights Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {highlights.map((highlight, index) => {
-              const IconComponent = highlight.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-gradient-card p-6 rounded-xl shadow-card border border-border hover:shadow-glow hover:scale-105 transition-all duration-300 group"
-                >
-                  <div className="text-center space-y-4">
-                    <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-300">
-                      <IconComponent size={24} className="text-background" />
-                    </div>
-                    <h3 className="font-semibold text-foreground">{highlight.title}</h3>
-                    <p className="text-sm text-muted-foreground">{highlight.description}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="space-y-5 text-lg leading-relaxed text-muted-foreground lg:col-span-6">
+          <p>
+            I'm <span className="font-medium text-foreground">Muhammad Talha</span>, a Computer Science graduate who
+            enjoys turning raw data into practical, real-world solutions.
+          </p>
+          <p>
+            I like building projects end to end: cleaning data and engineering features, training and evaluating
+            models, then deploying them where people can use them. Lately most of that work sits in NLP and
+            Generative AI.
+          </p>
         </div>
+
+        <dl className="divide-y divide-border border-y border-border lg:col-span-6">
+          {focusAreas.map((area, i) => (
+            <div key={area.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-5">
+              <span className="label pt-1">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <dt className="font-medium">{area.title}</dt>
+                <dd className="mt-1 text-muted-foreground">{area.description}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default About;

@@ -3,37 +3,36 @@ import SectionHeading from "@/components/SectionHeading";
 const focusAreas = [
   {
     title: "Machine learning",
-    description: "Designing and training models for real-world problems with Python and Scikit-learn.",
+    description: "Classifiers and regressors in Scikit-learn, like a heart disease model I tuned to 87% accuracy.",
   },
   {
-    title: "Data analysis",
-    description: "Cleaning, visualising, and interpreting datasets to find the trends that drive decisions.",
+    title: "NLP",
+    description: "Sentiment analysis and translation on 160K+ Pakistani drama subtitles in Urdu and English.",
+  },
+  {
+    title: "Generative AI",
+    description: "RAG with LangChain and ChromaDB, and assistants running on local models through Ollama.",
   },
   {
     title: "Deployment",
-    description: "Serving models behind FastAPI and Streamlit apps, packaged with Docker.",
-  },
-  {
-    title: "NLP & Generative AI",
-    description: "Transformers, retrieval-augmented generation, and local LLM workflows.",
+    description: "FastAPI services packaged with Docker, and a live app on Render.",
   },
 ];
 
 const About = () => (
   <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
     <div className="shell">
-      <SectionHeading index="01" label="About" id="about-title" title="From raw data to working software." />
+      <SectionHeading index="01" label="About" id="about-title" title="A bit about me." />
 
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground lg:col-span-6">
           <p>
-            I'm <span className="font-medium text-foreground">Muhammad Talha</span>, a Computer Science graduate who
-            enjoys turning raw data into practical, real-world solutions.
+            I'm <span className="font-medium text-foreground">Muhammad Talha</span>. I finished my BS in Computer
+            Science at UET Lahore in 2026, and I'm now working at UBL while I look for my first AI engineering job.
           </p>
           <p>
-            I like building projects end to end: cleaning data and engineering features, training and evaluating
-            models, then deploying them where people can use them. Lately most of that work sits in NLP and
-            Generative AI.
+            I got into machine learning through university coursework and kept going with my own projects. Most of
+            them are in NLP, partly because there isn't much tooling for Urdu, so there's always something to build.
           </p>
         </div>
 

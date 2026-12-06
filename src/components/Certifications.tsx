@@ -31,7 +31,7 @@ const Certifications = () => {
                 )}
               </p>
               <h3 className="mt-4 text-lg font-semibold leading-snug tracking-tight">{cert.title}</h3>
-              {cert.url && (
+              {cert.url ? (
                 <a
                   href={cert.url}
                   target="_blank"
@@ -42,6 +42,16 @@ const Certifications = () => {
                   View certificate
                   <ArrowUpRight size={15} aria-hidden />
                 </a>
+              ) : (
+                // Placeholder until a link is added in src/data/certifications.ts.
+                <span
+                  aria-disabled="true"
+                  title="Link coming soon"
+                  className="mt-auto inline-flex cursor-not-allowed items-center gap-1 pt-6 text-sm text-muted-foreground/60"
+                >
+                  View certificate
+                  <ArrowUpRight size={15} aria-hidden />
+                </span>
               )}
             </li>
           ))}

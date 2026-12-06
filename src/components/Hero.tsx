@@ -6,9 +6,9 @@ import { site } from "@/data/site";
 const stack = ["Python", "PyTorch", "Transformers", "LangChain", "ChromaDB", "FastAPI", "Docker"];
 
 const focusAreas = [
-  { title: "Machine Learning", detail: "Classical models, evaluation & FastAPI inference" },
-  { title: "NLP", detail: "Transformers, sentiment & Urdu-English translation" },
-  { title: "Generative AI", detail: "RAG, local LLMs & human-in-the-loop agents" },
+  { title: "Machine Learning", detail: "Scikit-learn models served with FastAPI" },
+  { title: "NLP", detail: "Urdu and English sentiment, translation" },
+  { title: "Generative AI", detail: "RAG apps and local LLMs with Ollama" },
 ];
 
 const Hero = () => (
@@ -23,14 +23,14 @@ const Hero = () => (
           </h1>
 
           <p className="mt-6 max-w-xl text-xl leading-snug text-foreground/90 md:text-2xl">
-            I build machine learning and NLP systems, from model training to{" "}
-            <em className="font-medium not-italic text-primary">RAG applications</em> and FastAPI services.
+            I'm a CS graduate from UET Lahore. I build ML and NLP projects, mostly with{" "}
+            <em className="font-medium not-italic text-primary">Python, Transformers and FastAPI</em>.
           </p>
 
           <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-            Computer Science graduate working across classical ML, NLP, and Generative AI. Recent work includes a
-            deployed RAG app for lecture notes, an offline voice assistant, and bilingual Urdu-English language
-            models.
+            My latest one is Lecture Chat, a RAG app that answers questions from my lecture PDFs. Before that I
+            trained sentiment models on Urdu and English drama subtitles, and built an offline voice assistant for
+            my final year project.
           </p>
 
           <ul aria-label="Focus areas" className="mt-8 grid max-w-xl gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">

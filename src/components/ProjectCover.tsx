@@ -135,7 +135,7 @@ const ProjectCover = ({ project, className }: ProjectCoverProps) => {
 
   if (project.image) {
     return (
-      <img src={project.image} alt={`${project.title} preview`} loading="lazy" className={cn(frame, "object-cover")} />
+      <img src={project.image} alt={`${project.title} preview`} loading="lazy" className={cn(frame, "object-cover object-left-top")} />
     );
   }
 

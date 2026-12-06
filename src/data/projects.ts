@@ -1,3 +1,13 @@
+import lectureChat from "@/assets/lecture-chat.png";
+import sentimentImg from "@/assets/Sentimental-analysis.png";
+import fypImg from "@/assets/FYP.png";
+import aiSupportImg from "@/assets/AI-support.png";
+import clinicalImg from "@/assets/Clinical.png";
+import studentImg from "@/assets/Student.png";
+import insuranceImg from "@/assets/Insurance.png";
+import taskImg from "@/assets/Task-Management.png";
+import translationImg from "@/assets/Urdu-English-Translation.png";
+
 export type ProjectStatus = "completed" | "working";
 
 export interface Project {
@@ -27,6 +37,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "lecture-chat",
+    image: lectureChat,
     title: "Lecture Chat",
     url: "https://lecture-chat.onrender.com/",
     linkLabel: "Live app",
@@ -35,167 +46,175 @@ export const projects: Project[] = [
     role: "AI Engineer",
     tools: ["Python", "FastAPI", "LangChain", "ChromaDB", "PyMuPDF", "Groq", "HTML", "CSS", "JavaScript"],
     description:
-      "A lightweight PDF-based RAG application for querying lecture notes and study materials with semantic search.",
+      "Upload lecture PDFs and ask questions about them. Answers come with the file and page they were taken from.",
     longDescription:
-      "Built and deployed a PDF-based retrieval-augmented generation application for querying lecture notes and study materials. The system ingests PDFs, chunks their text, creates embeddings, and uses ChromaDB for vector similarity search with source file and page metadata for grounded retrieval. A FastAPI backend provides PDF upload, indexing, retrieval, and chat endpoints, while Groq generates context-grounded answers.",
+      "I built Lecture Chat because searching through long lecture PDFs before exams was slow. You upload your notes, and the app splits them into passages, embeds them, and stores them in ChromaDB along with the file name and page number. When you ask a question, it pulls the most relevant passages and Groq writes an answer from them, citing the pages it used so you can check the source. The backend is FastAPI, with separate endpoints for upload, indexing, retrieval, and chat, and the app is deployed on Render.",
     highlights: [
-      "PDF ingestion and text chunking with PyMuPDF",
-      "Semantic search with LangChain embeddings and ChromaDB",
-      "Source file and page metadata for grounded retrieval",
+      "PDF text extraction and chunking with PyMuPDF",
+      "Semantic search using LangChain embeddings and ChromaDB",
+      "Every answer cites its source file and page",
       "FastAPI endpoints for upload, indexing, retrieval, and chat",
-      "Deployed live at lecture-chat.onrender.com",
+      "Deployed live on Render",
     ],
     status: "completed",
     featured: true,
   },
   {
     slug: "sentiment-analysis-pakistani-dramas",
+    image: sentimentImg,
     title: "Sentiment Analysis on Pakistani Drama Subtitles",
     url: "https://github.com/RanaTalha04/Bilingual-Sentiment-Analysis-Urdu-English",
     platform: "NLP",
     role: "Data Scientist",
     tools: ["Python", "NLP", "Transformers", "DistilBERT", "M2M100", "Pandas", "NumPy"],
     description:
-      "English and Urdu sentiment models trained on 160K+ Pakistani drama subtitles, reaching 81% and 80% accuracy.",
+      "Sentiment models for English and Urdu, trained on 160K+ Pakistani drama subtitles. 81% accuracy in English, 80% in Urdu.",
     longDescription:
-      "Built multilingual sentiment analysis models on 160K+ Pakistani drama subtitles. Labeled 73K+ English and Urdu sentences using DistilBERT and M2M100, achieving 81% accuracy for English and 80% for Urdu.",
+      "Most sentiment datasets are English-only, so I built one from Pakistani drama subtitles. I collected over 160K subtitle lines, then used DistilBERT and M2M100 translation to label more than 73K sentences in both English and Urdu. The models trained on this data reach 81% accuracy on English and 80% on Urdu.",
     highlights: [
-      "160K+ subtitles processed",
-      "81% accuracy (English), 80% (Urdu)",
-      "Pipeline combining DistilBERT + M2M100",
+      "Dataset built from 160K+ drama subtitles",
+      "73K+ English and Urdu sentences labelled with DistilBERT and M2M100",
+      "81% accuracy on English, 80% on Urdu",
     ],
     status: "completed",
     featured: true,
   },
   {
     slug: "next-gen-ai-desktop-assistant",
+    image: fypImg,
     title: "Next-Gen AI Desktop Assistant",
     url: "https://github.com/RanaTalha04/GemServe",
     platform: "AI & Desktop",
     role: "UI & Task Management",
     tools: ["Python", "Ollama", "Gemma 3", "ChromaDB", "PySide6", "WhisperFlow", "NLTK"],
     description:
-      "An offline AI desktop assistant that takes voice and text commands, runs on local LLMs, and remembers context across conversations.",
+      "My final year project: a desktop assistant you can talk or type to. It runs on local LLMs, works offline, and remembers past conversations.",
     longDescription:
-      "My final year project: an offline AI desktop assistant that supports voice and text interactions using local LLMs. It handles modular task execution, file management, application and system control, and conversational workflows. Long-term memory stored in ChromaDB makes conversations context-aware while keeping user data on the machine.",
+      "GemServe is the desktop assistant my team and I built for our final year project. You can speak or type to it, and it can manage files, open and control applications, and carry out multi-step tasks. It runs Gemma 3 locally through Ollama, so nothing leaves your machine, and it stores long-term memory in ChromaDB so it can refer back to earlier conversations. I worked on the PySide6 interface and the task management logic.",
     highlights: [
-      "Voice and text interaction powered by local LLMs through Ollama",
-      "Modular task execution, file management, and application and system control",
-      "Conversational workflows with long-term memory in ChromaDB",
-      "Runs offline, so user data stays private on the device",
+      "Voice and text input, running on local LLMs through Ollama",
+      "File management, app control, and multi-step tasks",
+      "Long-term memory in ChromaDB",
+      "Fully offline, so user data stays on the device",
     ],
     status: "completed",
     featured: true,
   },
   {
     slug: "customer-service-draft-agent-with-approval-gate",
+    image: aiSupportImg,
     title: "AI Support Draft Agent",
     url: "https://github.com/RanaTalha04/Customer-Service-Draft-Agent-with-Approval-Gate",
     platform: "Generative AI",
     role: "AI Engineer",
     tools: ["Python", "Ollama", "Llama 3.2", "Structured Output", "CLI"],
     description:
-      "A CLI prototype for customer support that drafts replies with a local LLM and requires human approval before anything is sent.",
+      "A support agent that drafts replies to customers with a local LLM. A person has to approve every draft before it counts as sent.",
     longDescription:
-      "An interactive CLI prototype demonstrating a safe, draft-first automated workflow for customer support. The agent takes a buyer message and order context, classifies the issue, and uses a local LLM through Ollama to draft a professional reply. A strict human approval gate lets a person review, accept, or reject each draft before it is treated as sent.",
+      "Letting an AI reply to customers on its own is risky, so this prototype keeps a human in the loop. The agent reads a buyer's message and the order details, works out what kind of issue it is, and drafts a reply with Llama 3.2 running locally through Ollama. A person then reviews each draft and accepts or rejects it. Nothing is sent automatically. It runs as an interactive command-line tool.",
     highlights: [
-      "Modular classification logic that categorises incoming buyer issues",
-      "Context-aware professional draft replies from a local LLM",
-      "Strict human approval gate to review, accept, or reject each draft",
-      "Draft-first design so nothing is sent automatically",
+      "Sorts incoming messages by issue type",
+      "Drafts replies using the order context",
+      "Every draft needs human approval",
+      "Runs locally with Llama 3.2 through Ollama",
     ],
     status: "completed",
     featured: true,
   },
   {
     slug: "clinical-risk-classification",
+    image: clinicalImg,
     title: "Clinical Risk Classification System",
     url: "https://github.com/RanaTalha04/Clinical-Risk-Classification-System",
     platform: "Machine Learning",
     role: "ML Engineer",
     tools: ["Python", "Scikit-learn", "Pandas", "NumPy", "Seaborn"],
     description:
-      "A supervised learning pipeline that classifies cardiovascular risk from clinical features such as age, cholesterol, and blood pressure.",
+      "Predicts cardiovascular risk from clinical data such as age, cholesterol, and blood pressure, comparing several classifiers.",
     longDescription:
-      "Developed a supervised learning pipeline to classify cardiovascular risk using clinical features such as age, cholesterol, and blood pressure. Implemented data preprocessing, feature scaling, and model evaluation using Logistic Regression, Random Forest, and SVM, with ensemble methods showing the strongest overall performance through cross-validation.",
+      "A supervised learning pipeline that classifies patients by cardiovascular risk using features like age, cholesterol, and blood pressure. I cleaned and scaled the data, then trained and compared Logistic Regression, Random Forest, and SVM models. Using cross-validation, the ensemble methods performed best overall.",
     highlights: [
-      "Data preprocessing and feature scaling pipeline",
+      "Preprocessing and feature scaling pipeline",
       "Compared Logistic Regression, Random Forest, and SVM",
-      "Ensemble methods delivered strongest cross-validated performance",
+      "Ensemble methods scored best under cross-validation",
     ],
     status: "completed",
     featured: false,
   },
   {
     slug: "student-performance-predictor",
+    image: studentImg,
     title: "Student Performance Predictor",
     url: "https://github.com/RanaTalha04/student-performance-predictor",
     platform: "Machine Learning",
     role: "ML Engineer",
     tools: ["Python", "Scikit-learn", "FastAPI", "Docker", "Pydantic"],
     description:
-      "Predicts a student's final grade from demographic, social, and school-related features, with a training pipeline and a FastAPI service for real-time inference.",
+      "Predicts a student's final grade from their background and school data, with a FastAPI service that returns predictions in real time.",
     longDescription:
-      "A machine learning system that predicts student academic performance (final grade) from demographic, social, and school-related features. The project includes a full training pipeline and a FastAPI service for real-time inference. Built with Python, Pandas, Scikit-Learn.",
+      "This project predicts a student's final grade from demographic, social, and school-related features. It has two parts: a training pipeline that prepares the data and trains a regression model, and a FastAPI service that takes a student's details and returns a predicted grade. Inputs are validated with Pydantic and the service is containerised with Docker.",
     highlights: [
-      "Preprocess and transform input features",
-      "Train and evaluate a regression model for final grade estimation",
+      "Feature preprocessing and transformation pipeline",
+      "Regression model trained and evaluated to estimate final grades",
+      "FastAPI service for real-time predictions",
     ],
     status: "completed",
     featured: false,
   },
   {
     slug: "insurance-premium-predictor",
+    image: insuranceImg,
     title: "Insurance Premium Category Predictor",
     url: "https://github.com/RanaTalha04/Insurance_premium_category_predictor",
     platform: "FastAPI & ML",
     role: "ML Engineer",
     tools: ["Python", "Scikit-learn", "FastAPI", "Docker", "Pydantic"],
-    description: "End-to-end ML inference service deployed with FastAPI and Docker.",
+    description:
+      "Predicts which insurance premium category a person falls into, served through a FastAPI API and packaged with Docker.",
     longDescription:
-      "Designed an end-to-end ML inference pipeline to predict insurance premium categories. Deployed the trained Random Forest model using FastAPI, containerized the service with Docker, and published the image to Docker Hub.",
+      "I built this to practise taking a model all the way to deployment. A Random Forest model predicts a person's insurance premium category. It is served through a FastAPI endpoint, with requests and responses validated by Pydantic. I containerised the service with Docker and published the image to Docker Hub, so anyone can run it with one command.",
     highlights: [
-      "Random Forest model served via FastAPI",
-      "Containerized with Docker, published to Docker Hub",
-      "Validated request/response schemas with Pydantic",
+      "Random Forest model served through FastAPI",
+      "Request and response validation with Pydantic",
+      "Docker image published on Docker Hub",
     ],
     status: "completed",
     featured: false,
   },
   {
     slug: "task-management-application",
+    image: taskImg,
     title: "Task Management Application",
     url: "https://github.com/RanaTalha04/Task-Management-Application",
     platform: "Backend",
     role: "Backend Engineer",
     tools: ["FastAPI", "Python", "JWT", "PostgreSQL"],
-    description: "A backend-only task management REST API built with FastAPI, with user authentication.",
+    description:
+      "A REST API for managing tasks, with user sign-up and token-based login. Built with FastAPI and PostgreSQL.",
     longDescription:
-      "This application provides a RESTful API for managing tasks. Users can create, read, update, and delete tasks. It includes features like user authentication.",
+      "A backend-only task manager built with FastAPI. Users sign up, log in with JWT tokens, and can then create, view, update, and delete their own tasks. Data is stored in PostgreSQL, and every endpoint is documented in Swagger UI.",
     highlights: [
-      "User registration and authentication",
-      "User login using tokens",
+      "User sign-up and JWT login",
       "Create, read, update, and delete tasks",
-      "API documentation with Swagger UI",
+      "PostgreSQL storage",
+      "Interactive API docs with Swagger UI",
     ],
     status: "completed",
     featured: false,
   },
   {
     slug: "urdu-english-translation",
+    image: translationImg,
     title: "Urdu-to-English Machine Translation",
     url: "https://github.com/RanaTalha04/Urdu-English-NLP-Translation",
     platform: "NLP",
     role: "NLP Engineer",
     tools: ["M2M100", "Python", "PyTorch", "Kaggle"],
-    description: "Translation pipeline using Facebook's M2M100 on 160K+ subtitles.",
+    description:
+      "Fine-tuned Facebook's M2M100 to translate Urdu drama subtitles into English, reaching a BLEU score of 57.",
     longDescription:
-      "Implemented a translation pipeline using Facebook's M2M100 on 160K+ subtitles, achieving a BLEU score of 57 for high-quality translations.",
-    highlights: [
-      "BLEU score of 57",
-      "Fine-tuned M2M100 on subtitle corpus",
-      "Trained on a Kaggle GPU runtime",
-    ],
+      "I fine-tuned Facebook's M2M100 translation model on more than 160K Urdu subtitles to translate them into English. Training ran on Kaggle's free GPUs. The fine-tuned model reached a BLEU score of 57 on this data. This translation step also fed into my bilingual sentiment analysis project.",
+    highlights: ["Fine-tuned M2M100 on 160K+ subtitles", "BLEU score of 57", "Trained on a Kaggle GPU"],
     status: "completed",
     featured: false,
   },

@@ -1,3 +1,4 @@
+import ProjectCover from "@/components/ProjectCover";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -81,6 +82,8 @@ const ProjectDetail = () => {
             </p>
             <h1 className="text-heading-1 font-semibold text-balance">{project.title}</h1>
             <p className="mt-5 text-xl leading-snug text-muted-foreground">{project.description}</p>
+
+            <ProjectCover project={project} className="mt-10" />
 
             {project.screenshots && project.screenshots.length > 0 && (
               <div className="mt-10 space-y-4">

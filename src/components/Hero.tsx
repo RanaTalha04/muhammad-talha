@@ -5,10 +5,16 @@ import { site } from "@/data/site";
 
 const stack = ["Python", "PyTorch", "Transformers", "LangChain", "ChromaDB", "FastAPI", "Docker"];
 
+const focusAreas = [
+  { title: "Machine Learning", detail: "Classical models, evaluation & FastAPI inference" },
+  { title: "NLP", detail: "Transformers, sentiment & Urdu-English translation" },
+  { title: "Generative AI", detail: "RAG, local LLMs & human-in-the-loop agents" },
+];
+
 const Hero = () => (
   <section id="home" aria-labelledby="hero-title" className="pt-28 md:pt-36">
     <div className="shell">
-      <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <p className="label mb-8">Machine Learning · NLP · Generative AI</p>
 
@@ -27,6 +33,15 @@ const Hero = () => (
             models.
           </p>
 
+          <ul aria-label="Focus areas" className="mt-8 grid max-w-xl gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
+            {focusAreas.map((area) => (
+              <li key={area.title} className="bg-background p-4">
+                <p className="font-semibold tracking-tight text-primary">{area.title}</p>
+                <p className="mt-1 text-sm leading-snug text-muted-foreground">{area.detail}</p>
+              </li>
+            ))}
+          </ul>
+
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-12 px-6 text-[0.95rem]">
               <a href="#projects">
@@ -42,17 +57,20 @@ const Hero = () => (
             </Button>
           </div>
 
-          <p className="label mt-10 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Open to AI engineering roles
-            </span>
-            <span aria-hidden>/</span>
-            <span>{site.location}</span>
-          </p>
+          <div className="mt-10 max-w-xl rounded-lg border border-primary/30 bg-primary/5 p-5">
+            <p className="label flex items-center gap-2 text-primary">
+              <span aria-hidden className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              Currently seeking
+            </p>
+            <p className="mt-2 leading-relaxed">{site.seeking}</p>
+            <p className="label mt-3">{site.location}</p>
+          </div>
         </div>
 
-        <figure className="mx-auto w-full max-w-[22rem] lg:col-span-5 lg:mr-0">
+        <figure className="mx-auto w-full max-w-[22rem] lg:col-span-5 lg:mr-0 lg:mt-16">
           <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border bg-secondary">
             <img
               src={profilePhoto}

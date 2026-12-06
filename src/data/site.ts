@@ -1,3 +1,5 @@
+import { certifications } from "@/data/certifications";
+
 /** Single source of truth for personal details and contact links. */
 export const site = {
   name: "Muhammad Talha",
@@ -5,6 +7,9 @@ export const site = {
   url: "https://talhashahid.netlify.app",
   title: "AI Engineer",
   location: "Lahore, Pakistan · open to remote",
+  /** Shown in the hero's "Currently seeking" callout. */
+  seeking:
+    "Full-time, part-time roles in AI engineering, machine learning. Also open to freelance AI projects.",
   email: "rm.talha2005@gmail.com",
   github: { url: "https://github.com/RanaTalha04", handle: "RanaTalha04" },
   linkedin: { url: "https://www.linkedin.com/in/muhammadtaalhaa/", handle: "muhammadtaalhaa" },
@@ -25,6 +30,7 @@ export const navSections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  ...(certifications.length > 0 ? ([{ id: "certifications", label: "Certifications" }] as const) : []),
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ] as const;

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { statusLabel } from "@/data/projects";
+import ProjectCover from "@/components/ProjectCover";
 import { cn } from "@/lib/utils";
 
 const MAX_TAGS = 5;
@@ -30,6 +31,8 @@ const ProjectCard = ({ project, index, headingLevel: Heading = "h3", className }
         className,
       )}
     >
+      <ProjectCover project={project} className="mb-6 transition-opacity group-hover:opacity-90" />
+
       <div className="label flex items-center justify-between gap-4">
         <span>
           <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>

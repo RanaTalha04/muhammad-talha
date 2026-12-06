@@ -18,6 +18,8 @@ export interface Project {
   highlights?: string[];
   status: ProjectStatus;
   featured?: boolean;
+  /** Cover image for cards; a generated placeholder is shown when unset. */
+  image?: string;
   /** Optional real screenshots, shown on the detail page. */
   screenshots?: string[];
 }

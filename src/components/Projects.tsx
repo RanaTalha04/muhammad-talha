@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
@@ -29,6 +29,8 @@ const Projects = () => {
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
   const [inView, setInView] = useState<number[]>([]);
+  const prevRef = useRef<HTMLButtonElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
   const [snapCount, setSnapCount] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -53,9 +55,25 @@ const Projects = () => {
     };
   }, [api]);
 
+  // A focused arrow that becomes disabled drops focus to <body>. After the
+  // re-render, hand focus to the other arrow so keyboard users keep their place.
+  const lastArrow = useRef<"prev" | "next" | null>(null);
+  useEffect(() => {
+    const lost = (arrow: HTMLButtonElement | null) =>
+      document.activeElement === arrow || document.activeElement === document.body;
+    if (!canNext && lastArrow.current === "next" && lost(nextRef.current)) prevRef.current?.focus();
+    if (!canPrev && lastArrow.current === "prev" && lost(prevRef.current)) nextRef.current?.focus();
+  }, [canPrev, canNext]);
+
   const goTo = useCallback((i: number) => api?.scrollTo(i, reducedMotion), [api, reducedMotion]);
-  const prev = useCallback(() => goTo(selected - 1), [goTo, selected]);
-  const next = useCallback(() => goTo(selected + 1), [goTo, selected]);
+  const prev = useCallback(() => {
+    lastArrow.current = "prev";
+    goTo(selected - 1);
+  }, [goTo, selected]);
+  const next = useCallback(() => {
+    lastArrow.current = "next";
+    goTo(selected + 1);
+  }, [goTo, selected]);
 
   const counter = counterText(visibleRange(inView, featured.length));
 
@@ -80,6 +98,7 @@ const Projects = () => {
               <button
                 type="button"
                 className={controlButton}
+                ref={prevRef}
                 onClick={prev}
                 disabled={!canPrev}
                 aria-controls="project-carousel"
@@ -90,6 +109,7 @@ const Projects = () => {
               <button
                 type="button"
                 className={controlButton}
+                ref={nextRef}
                 onClick={next}
                 disabled={!canNext}
                 aria-controls="project-carousel"

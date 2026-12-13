@@ -148,6 +148,7 @@ const Contact = () => {
                   or WhatsApp. My number is on my{" "}
                   <a className="text-link text-foreground" href={site.resume.path} target="_blank" rel="noopener noreferrer">
                     resume
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   .
                 </p>

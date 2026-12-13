@@ -37,6 +37,7 @@ const Footer = () => (
               {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               {l.label}
+              {l.external && <span className="sr-only"> (opens in a new tab)</span>}
             </a>
           </li>
         ))}

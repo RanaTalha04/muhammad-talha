@@ -79,7 +79,7 @@ const Header = () => {
               <a
                 key={href}
                 href={href}
-                aria-label={label}
+                aria-label={external ? `${label} (opens in a new tab)` : label}
                 title={label}
                 className={iconLink}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -125,7 +125,7 @@ const Header = () => {
               <a
                 key={href}
                 href={href}
-                aria-label={label}
+                aria-label={external ? `${label} (opens in a new tab)` : label}
                 className={iconLink}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >

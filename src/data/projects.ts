@@ -39,27 +39,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "statup",
-    title: "Statup",
-    url: "https://statup-self.netlify.app/",
-    linkLabel: "Live app",
-    platform: "Mobile App",
-    role: "App Developer",
-    tools: ["React Native", "Expo", "Android"],
-    description:
-      "An RPG-style fitness app that turns push-ups, squats, and runs into experience points, with daily quests, levels, and stats.",
-    longDescription:
-      "Statup treats training like levelling up in a game. Every push-up, squat, and kilometre earns XP, and you put status points into stats like Strength, Agility, and Vitality as you level. Each day brings a Daily Quest to clear before the timer runs out, and missing it sends you to the Penalty Zone. Boss raids and long streaks unlock Shadows, which give passive XP bonuses. It is built with Expo, so it can be installed on Android from an APK or opened on iOS and Android through Expo Go.",
-    highlights: [
-      "XP, levels, and five trainable stats tied to real exercise",
-      "Timed Daily Quests with a penalty for missing them",
-      "Unlockable Shadows that grant passive XP bonuses",
-      "Android APK download and Expo Go support for iOS",
-    ],
-    status: "completed",
-    featured: true,
-  },
-  {
     slug: "lecture-chat",
     image: lectureChat,
     title: "Lecture Chat",
@@ -87,7 +66,8 @@ export const projects: Project[] = [
     slug: "statup",
     image: statupImg,
     title: "Statup: RPG Fitness App",
-    url: "https://github.com/RanaTalha04/statup",
+    url: "https://statup-self.netlify.app/",
+    linkLabel: "Live app",
     platform: "Mobile App",
     role: "Mobile Developer",
     tools: ["React Native", "Expo", "TypeScript", "Reanimated", "Zustand", "Jest", "Vite", "Tailwind CSS"],

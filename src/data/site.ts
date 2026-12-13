@@ -45,7 +45,6 @@ export const navSections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "freelance", label: "Freelance" },
   ...(certifications.length > 0 ? ([{ id: "certifications", label: "Certificates" }] as const) : []),
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },

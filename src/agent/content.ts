@@ -4,7 +4,6 @@ import { featuredProjects, howItWorks, projects, type Project } from "@/data/pro
 import { experiences, education, type TimelineItem } from "@/data/experience";
 import { certifications } from "@/data/certifications";
 import { skillGroups } from "@/data/skills";
-import { freelance } from "@/data/freelance";
 import { publishedNotes, type Note } from "@/data/notes";
 
 /**
@@ -96,12 +95,6 @@ const home = (): AgentRoute => ({
     `[See all ${projects.length} projects](${abs("/projects")})`,
     "## Skills",
     skillList,
-    "## Freelance work",
-    freelance.intro,
-    freelance.rows
-      .map((r) => `- **${r.title}.** ${r.text} Like [${r.like}](${abs(`/projects/${r.slug}`)}).`)
-      .join("\n"),
-    `[Email me about a project](mailto:${site.email})`,
     certifications.length ? "## Certificates" : "",
     certList,
     "## Contact",

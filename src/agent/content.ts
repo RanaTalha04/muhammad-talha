@@ -4,6 +4,7 @@ import { featuredProjects, projects, type Project } from "@/data/projects";
 import { experiences, education, type TimelineItem } from "@/data/experience";
 import { certifications } from "@/data/certifications";
 import { skillGroups } from "@/data/skills";
+import { freelance } from "@/data/freelance";
 
 /**
  * Agent-facing content for every route. Markdown is the source of truth; the
@@ -94,6 +95,12 @@ const home = (): AgentRoute => ({
     `[See all ${projects.length} projects](${abs("/projects")})`,
     "## Skills",
     skillList,
+    "## Freelance work",
+    freelance.intro,
+    freelance.rows
+      .map((r) => `- **${r.title}.** ${r.text} Like [${r.like}](${abs(`/projects/${r.slug}`)}).`)
+      .join("\n"),
+    `[Email me about a project](mailto:${site.email})`,
     certifications.length ? "## Certificates" : "",
     certList,
     "## Contact",

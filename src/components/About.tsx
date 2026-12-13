@@ -34,6 +34,11 @@ const About = () => (
             I got into machine learning through university coursework and kept going with my own projects. Most of
             them are in NLP, partly because there isn't much tooling for Urdu, so there's always something to build.
           </p>
+          <p>
+            Where I want to go next is where AI meets the physical world. Outside of work I've been reading about and
+            experimenting with robotics, electronics, and computer vision, and I'm curious about AI agents that can use
+            tools and act on their own. I'm still early with most of it, but it's what I keep coming back to.
+          </p>
         </div>
 
         <dl className="divide-y divide-border border-y border-border lg:col-span-6">

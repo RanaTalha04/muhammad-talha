@@ -5,6 +5,7 @@ import { experiences, education, type TimelineItem } from "@/data/experience";
 import { certifications } from "@/data/certifications";
 import { skillGroups } from "@/data/skills";
 import { freelance } from "@/data/freelance";
+import { publishedNotes, type Note } from "@/data/notes";
 
 /**
  * Agent-facing content for every route. Markdown is the source of truth; the
@@ -244,6 +245,28 @@ const developers = (): AgentRoute => ({
   ),
 });
 
+const notesIndex = (): AgentRoute => ({
+  path: "/notes",
+  title: `Notes · ${site.name}`,
+  description: `Short posts by ${site.name} about what I'm building and learning.`,
+  markdown: page(
+    "# Notes",
+    "Short posts about what I'm building and learning.",
+    publishedNotes.length
+      ? publishedNotes.map((n) => `- [${n.title}](${abs(`/notes/${n.slug}`)})${n.date ? ` (${n.date})` : ""}`).join("\n")
+      : "Nothing here yet.",
+    discovery,
+  ),
+});
+
+const noteRoute = (n: Note): AgentRoute => ({
+  path: `/notes/${n.slug}`,
+  title: `${n.title} · ${site.name}`,
+  description: n.body.split("\n\n")[0].replace(/[#*`>[\]]/g, "").slice(0, 160),
+  type: "article",
+  markdown: page(`# ${n.title}`, n.date, n.body, `[All notes](${abs("/notes")})`),
+});
+
 export const notFoundMarkdown = page(
   "# 404: Page not found",
   `There is no page at this address on ${site.url}. It may have been moved or never existed.`,
@@ -274,6 +297,8 @@ export const agentRoutes = (): AgentRoute[] => [
   contact(),
   privacy(),
   developers(),
+  notesIndex(),
+  ...publishedNotes.map(noteRoute),
 ];
 
 const escapeHtml = (s: string) =>

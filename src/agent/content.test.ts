@@ -27,7 +27,8 @@ describe("agent routes", () => {
     expect(levels.filter((l) => l === 1)).toHaveLength(1);
     expect(levels[0]).toBe(1);
     levels.forEach((l, i) => i > 0 && expect(l - levels[i - 1]).toBeLessThanOrEqual(1));
-    expect(text(html).length).toBeGreaterThanOrEqual(500);
+    // Notes are short posts written by hand; their length is the author's call.
+    if (!route.path.startsWith("/notes")) expect(text(html).length).toBeGreaterThanOrEqual(500);
   });
 
   it("gives /about, /contact and /privacy at least 500 characters of Markdown", () => {

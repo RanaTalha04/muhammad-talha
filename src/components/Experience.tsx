@@ -2,11 +2,11 @@ import SectionHeading from "@/components/SectionHeading";
 import { experiences, education, type TimelineItem } from "@/data/experience";
 
 const Timeline = ({ items }: { items: TimelineItem[] }) => (
-  <ol className="border-t border-border">
+  <ol className="space-y-12">
     {items.map((item) => (
       <li
         key={`${item.title}-${item.organization}`}
-        className="grid gap-4 border-b border-border py-10 md:grid-cols-12 md:gap-8"
+        className="grid gap-4 md:grid-cols-12 md:gap-8"
       >
         <div className="label flex gap-3 md:col-span-3 md:flex-col md:gap-1 md:pt-1.5">
           <span>{item.period}</span>
@@ -42,17 +42,15 @@ const Experience = () => (
   <section id="experience" aria-labelledby="experience-title" className="border-t border-border py-24 md:py-32">
     <div className="shell">
       <SectionHeading
-        index="02"
-        label="Experience & education"
         id="experience-title"
         title="Experience and education"
         lede="My current role, the hands-on machine learning training behind my move into AI engineering, and my degree."
       />
 
-      <h3 className="label mb-4">Experience</h3>
+      <h3 className="mb-8 text-xl font-semibold tracking-tight text-muted-foreground">Experience</h3>
       <Timeline items={experiences} />
 
-      <h3 className="label mb-4 mt-16">Education</h3>
+      <h3 className="mb-8 mt-20 text-xl font-semibold tracking-tight text-muted-foreground">Education</h3>
       <Timeline items={education} />
     </div>
   </section>

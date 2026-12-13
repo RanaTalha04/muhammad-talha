@@ -9,7 +9,6 @@ const MAX_TAGS = 5;
 
 interface ProjectCardProps {
   project: Project;
-  index: number;
   /** Heading level for the title; the card sits under an h2 on both pages. */
   headingLevel?: "h3" | "h2";
   className?: string;
@@ -19,7 +18,7 @@ interface ProjectCardProps {
  * Whole-card click target via a stretched link on the title.
  * The external link sits above it (z-10) so both remain independently focusable.
  */
-const ProjectCard = ({ project, index, headingLevel: Heading = "h3", className }: ProjectCardProps) => {
+const ProjectCard = ({ project, headingLevel: Heading = "h3", className }: ProjectCardProps) => {
   const shownTools = project.tools.slice(0, MAX_TAGS);
   const hiddenCount = project.tools.length - shownTools.length;
   const externalLabel = project.linkLabel ?? "GitHub";
@@ -34,11 +33,7 @@ const ProjectCard = ({ project, index, headingLevel: Heading = "h3", className }
       <ProjectCover project={project} className="mb-6 transition-opacity group-hover:opacity-90" />
 
       <div className="label flex items-center justify-between gap-4">
-        <span>
-          <span className="text-primary">{String(index + 1).padStart(2, "0")}</span>
-          <span aria-hidden> / </span>
-          {project.platform}
-        </span>
+        <span>{project.platform}</span>
         {project.status === "working" && <span>{statusLabel(project.status)}</span>}
       </div>
 

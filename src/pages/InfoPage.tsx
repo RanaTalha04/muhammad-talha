@@ -11,13 +11,6 @@ import { getRoute, markdownToHtml } from "@/agent/content";
 
 export type InfoPath = "/about" | "/contact" | "/privacy" | "/developers";
 
-const labels: Record<InfoPath, string> = {
-  "/about": "About",
-  "/contact": "Contact",
-  "/privacy": "Privacy",
-  "/developers": "Developers",
-};
-
 /** Sections reused from the home page; the other pages render their agent Markdown as prose. */
 const sections: Partial<Record<InfoPath, ReactNode>> = {
   "/about": (
@@ -54,7 +47,6 @@ const InfoPage = ({ path }: { path: InfoPath }) => {
 
       <main>
         <div className="shell pt-16 md:pt-24">
-          <p className="label mb-5">{labels[path]}</p>
           <h1 className="text-heading-1 font-semibold">{heading.replace(/^# /, "")}</h1>
           {sections[path] && <p className="mt-4 max-w-xl text-lg text-muted-foreground">{lead}</p>}
         </div>

@@ -18,7 +18,7 @@ const withName = (text: string) => {
 const About = () => (
   <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
     <div className="shell">
-      <SectionHeading index="01" label="About" id="about-title" title="About" />
+      <SectionHeading id="about-title" title="About" />
 
       <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
         {profile.bio.map((para, i) => (

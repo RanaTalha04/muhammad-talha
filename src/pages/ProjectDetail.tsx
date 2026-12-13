@@ -29,7 +29,7 @@ const Section = ({
 }) =>
   hidden && !import.meta.env.DEV ? null : (
     <section aria-labelledby={id} className="mt-14">
-      <h2 id={id} className="label mb-5">
+      <h2 id={id} className="mb-5 text-2xl font-semibold tracking-tight">
         {title}
       </h2>
       {children}

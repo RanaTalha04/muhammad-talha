@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import Tinkering from "@/components/Tinkering";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
@@ -32,6 +33,7 @@ const Index = () => {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <About />
+        <Tinkering />
         <Experience />
         <Projects />
         <Skills />

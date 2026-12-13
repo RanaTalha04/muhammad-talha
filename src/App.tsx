@@ -8,6 +8,7 @@ import NotFound from "./pages/NotFound";
 import AllProjects from "./pages/AllProjects";
 import ProjectDetail from "./pages/ProjectDetail";
 import InfoPage from "./pages/InfoPage";
+import { NoteDetail, NotesIndex } from "./pages/Notes";
 import Analytics from "@/components/Analytics";
 
 const queryClient = new QueryClient();
@@ -27,6 +28,8 @@ const App = () => (
           <Route path="/contact" element={<InfoPage path="/contact" />} />
           <Route path="/privacy" element={<InfoPage path="/privacy" />} />
           <Route path="/developers" element={<InfoPage path="/developers" />} />
+          <Route path="/notes" element={<NotesIndex />} />
+          <Route path="/notes/:slug" element={<NoteDetail />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
 

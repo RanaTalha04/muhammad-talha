@@ -81,8 +81,6 @@ const Projects = () => {
     <section id="projects" aria-labelledby="projects-title" className="border-t border-border py-24 md:py-32">
       <div className="shell">
         <SectionHeading
-          index="03"
-          label="Selected work"
           id="projects-title"
           title="Projects"
           lede="Each one has the code or a live demo. Click a project to see how it works and how well it did."
@@ -134,7 +132,7 @@ const Projects = () => {
                 aria-label={`${i + 1} of ${featured.length}`}
                 className="basis-[88%] pl-5 sm:basis-[70%] md:basis-1/2 xl:basis-1/3"
               >
-                <ProjectCard project={project} index={i} />
+                <ProjectCard project={project} />
               </CarouselItem>
             ))}
           </CarouselContent>

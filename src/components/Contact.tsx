@@ -108,8 +108,6 @@ const Contact = () => {
     <section id="contact" aria-labelledby="contact-title" className="border-t border-border py-24 md:py-32">
       <div className="shell">
         <SectionHeading
-          index="06"
-          label="Contact"
           id="contact-title"
           title="Contact"
           lede="If you're hiring, or you need something built (a chatbot for your documents, Urdu text analysis, or an AI tool for your team), email me or send a WhatsApp message. I usually reply within a day."

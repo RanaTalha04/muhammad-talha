@@ -58,7 +58,6 @@ const AllProjects = () => {
       </header>
 
       <main className="shell py-16 md:py-24">
-        <p className="label mb-5">Archive</p>
         <h1 className="text-heading-1 font-semibold">All projects</h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">
           Everything I've built, from ML pipelines to NLP research and backend services.
@@ -89,7 +88,7 @@ const AllProjects = () => {
         <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project, i) => (
             <li key={project.slug}>
-              <ProjectCard project={project} index={i} />
+              <ProjectCard project={project} />
             </li>
           ))}
         </ul>
@@ -106,7 +105,7 @@ const AllProjects = () => {
             <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {otherProjects.map((project, i) => (
                 <li key={project.slug}>
-                  <ProjectCard project={project} index={aiProjects.length + i} />
+                  <ProjectCard project={project} />
                 </li>
               ))}
             </ul>

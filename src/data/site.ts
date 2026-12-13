@@ -4,6 +4,8 @@ import { SITE_URL } from "@/data/url";
 /** Single source of truth for personal details and contact links. */
 export const site = {
   name: "Muhammad Talha",
+  /** Shown under the name in the hero. If you change it, update the &text= font subset in index.html. */
+  nameUrdu: "محمد طلحہ",
   /** Public site origin; change it in src/data/url.ts. */
   url: SITE_URL,
   title: "AI Engineer",

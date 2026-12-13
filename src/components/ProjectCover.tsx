@@ -126,36 +126,37 @@ const Motifs: Record<Motif, (r: () => number, a: string, b: string) => JSX.Eleme
 };
 
 interface ProjectCoverProps {
-  project: Pick<Project, "slug" | "title" | "platform" | "image">;
+  project: Pick<Project, "slug" | "title" | "platform" | "image" | "preview">;
   className?: string;
 }
 
 const ProjectCover = ({ project, className }: ProjectCoverProps) => {
   const frame = cn("aspect-video w-full overflow-hidden rounded-md border border-border", className);
 
-  if (project.image) {
+  const src = project.preview ?? project.image;
+  if (src) {
     return (
-      <img src={project.image} alt={`${project.title} preview`} width={1280} height={720} loading="lazy" decoding="async" className={cn(frame, "object-cover object-left-top")} />
+      <img
+        src={src}
+        alt={`${project.title} preview`}
+        width={1280}
+        height={720}
+        loading="lazy"
+        decoding="async"
+        className={cn(frame, "object-cover object-left-top")}
+      />
     );
   }
 
   const rand = seeded(project.slug);
   const hue = Math.floor(rand() * 360);
   const bg1 = `hsl(${hue} 45% 14%)`;
-  const bg2 = `hsl(${(hue + 50) % 360} 50% 22%)`;
   const a = `hsl(${(hue + 160) % 360} 70% 70%)`;
   const b = `hsl(${(hue + 30) % 360} 90% 65%)`;
-  const gid = `cover-${project.slug}`;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${project.title} cover art`} className={frame}>
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={bg1} />
-          <stop offset="1" stopColor={bg2} />
-        </linearGradient>
-      </defs>
-      <rect width={W} height={H} fill={`url(#${gid})`} />
+      <rect width={W} height={H} fill={bg1} />
       {Motifs[motifFor(project.platform)](rand, a, b)}
     </svg>
   );

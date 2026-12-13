@@ -33,6 +33,11 @@ export interface Project {
   category?: "ai" | "other";
   /** Cover image for cards; a generated placeholder is shown when unset. */
   image?: string;
+  /**
+   * Real GIF or screenshot of the app running, shown on cards instead of `image`.
+   * TODO(placeholder): add yours, e.g. preview: "/previews/lecture-chat.gif" (file in public/previews/).
+   */
+  preview?: string;
   /** Optional real screenshots, shown on the detail page. */
   screenshots?: string[];
   /** Why I built it, one or two sentences. Copied from longDescription, never new claims. */

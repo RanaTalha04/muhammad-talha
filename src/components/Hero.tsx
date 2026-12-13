@@ -16,6 +16,14 @@ const Hero = () => (
           <h1 id="hero-title" className="text-display font-semibold">
             {site.name}
           </h1>
+          <p
+            lang="ur"
+            dir="rtl"
+            className="mt-2 text-left text-3xl text-muted-foreground md:text-4xl"
+            style={{ fontFamily: '"Noto Nastaliq Urdu", serif', lineHeight: 2 }}
+          >
+            {site.nameUrdu}
+          </p>
 
           <p className="mt-6 max-w-xl text-xl leading-snug text-foreground/90 md:text-2xl">
             {profile.intro}
@@ -52,13 +60,7 @@ const Hero = () => (
           </div>
 
           <div className="mt-10 max-w-xl rounded-lg border border-primary/30 bg-primary/5 p-5">
-            <p className="label flex items-center gap-2 text-primary">
-              <span aria-hidden className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
-              Looking for work
-            </p>
+            <p className="font-semibold text-primary">Looking for work</p>
             <p className="mt-2 leading-relaxed">{site.seeking}</p>
             {site.startDate ? (
               <p className="mt-1 leading-relaxed">I can start {site.startDate}.</p>

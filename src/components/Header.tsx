@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -20,11 +21,11 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const active = useActiveSection(sectionIds);
 
-  // Close the mobile menu on Escape or when the viewport grows past md.
+  // Close the mobile menu on Escape or when the viewport grows past lg.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onResize = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onResize);
@@ -47,7 +48,7 @@ const Header = () => {
           {site.name}
         </a>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navSections.map(({ id, label }) => (
               <li key={id}>
@@ -70,6 +71,14 @@ const Header = () => {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                to="/notes"
+                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Notes
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -92,7 +101,7 @@ const Header = () => {
           <ThemeToggle />
           <button
             type="button"
-            className={cn(iconLink, "md:hidden")}
+            className={cn(iconLink, "lg:hidden")}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -104,9 +113,9 @@ const Header = () => {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-background md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-background lg:hidden">
           <ul className="shell flex flex-col py-2">
-            {navSections.map(({ id, label }, i) => (
+            {navSections.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
@@ -114,11 +123,15 @@ const Header = () => {
                   aria-current={active === id ? "true" : undefined}
                   className="flex items-baseline gap-4 border-b border-border/60 py-3 text-base last:border-0"
                 >
-                  <span className="label text-[0.7rem]">{String(i + 1).padStart(2, "0")}</span>
                   <span className={active === id ? "text-primary" : undefined}>{label}</span>
                 </a>
               </li>
             ))}
+            <li>
+              <Link to="/notes" onClick={() => setOpen(false)} className="flex border-b border-border/60 py-3 text-base last:border-0">
+                Notes
+              </Link>
+            </li>
           </ul>
           <div className="shell flex gap-1 pb-4">
             {socialLinks.map(({ href, label, icon: Icon, external }) => (

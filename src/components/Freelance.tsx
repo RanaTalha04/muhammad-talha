@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 const Freelance = () => (
   <section id="freelance" aria-labelledby="freelance-title" className="border-t border-border py-24 md:py-32">
     <div className="shell">
-      <SectionHeading index="05" label="Freelance" id="freelance-title" title="Freelance work" lede={freelance.intro} />
+      <SectionHeading id="freelance-title" title="Freelance work" lede={freelance.intro} />
 
       <ul className="max-w-3xl space-y-8">
         {freelance.rows.map((row) => (

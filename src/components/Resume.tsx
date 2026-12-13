@@ -6,11 +6,6 @@ const Resume = () => (
   <section id="resume" aria-labelledby="resume-title" className="border-t border-border py-20 md:py-24">
     <div className="shell grid gap-8 md:grid-cols-12 md:items-end">
       <div className="md:col-span-7">
-        <p className="label mb-5 flex items-center gap-3">
-          <span className="text-primary">05</span>
-          <span aria-hidden className="h-px w-8 bg-border" />
-          <span>Resume</span>
-        </p>
         <h2 id="resume-title" className="text-heading-1 font-semibold">
           Resume
         </h2>

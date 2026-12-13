@@ -5,8 +5,8 @@ import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import Todo from "@/components/Todo";
 import NotFound from "@/pages/NotFound";
-import { getRoute, markdownToHtml } from "@/agent/content";
-import { isPublished, visibleNotes } from "@/data/notes";
+import { markdownToHtml } from "@/agent/content";
+import { isPublished, publishedNotes, visibleNotes } from "@/data/notes";
 import { site } from "@/data/site";
 
 const TopBar = ({ to, label }: { to: string; label: string }) => (
@@ -27,7 +27,12 @@ const TopBar = ({ to, label }: { to: string; label: string }) => (
 /** /notes: list of short posts from content/notes/. */
 export const NotesIndex = () => (
   <div className="min-h-screen bg-background">
-    <Seo {...getRoute("/notes")} />
+    <Seo
+      title={`Notes · ${site.name}`}
+      description={`Short posts by ${site.name} about what I'm building and learning.`}
+      path="/notes"
+      noindex={publishedNotes.length === 0}
+    />
     <TopBar to="/" label="Back to home" />
     <main className="shell py-16 md:py-24">
       <h1 className="text-heading-1 font-semibold">Notes</h1>

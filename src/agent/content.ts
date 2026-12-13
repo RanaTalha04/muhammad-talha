@@ -299,8 +299,8 @@ export const agentRoutes = (): AgentRoute[] => [
   contact(),
   privacy(),
   developers(),
-  notesIndex(),
-  ...publishedNotes.map(noteRoute),
+  // /notes is listed only once a note is published.
+  ...(publishedNotes.length ? [notesIndex(), ...publishedNotes.map(noteRoute)] : []),
 ];
 
 const escapeHtml = (s: string) =>

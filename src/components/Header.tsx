@@ -5,8 +5,12 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { navSections, site } from "@/data/site";
 import { cn } from "@/lib/utils";
+import { visibleNotes } from "@/data/notes";
 
 const sectionIds = navSections.map((s) => s.id);
+
+/** The Notes link stays hidden until a note is published (drafts count in `npm run dev`). */
+const hasNotes = visibleNotes.length > 0;
 
 const socialLinks = [
   { href: `mailto:${site.email}`, label: "Email Muhammad Talha", icon: Mail, external: false },
@@ -71,14 +75,16 @@ const Header = () => {
                 </a>
               </li>
             ))}
-            <li>
-              <Link
-                to="/notes"
-                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                Notes
-              </Link>
-            </li>
+            {hasNotes && (
+              <li>
+                <Link
+                  to="/notes"
+                  className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Notes
+                </Link>
+              </li>
+            )}
           </ul>
         </nav>
 
@@ -127,11 +133,13 @@ const Header = () => {
                 </a>
               </li>
             ))}
-            <li>
-              <Link to="/notes" onClick={() => setOpen(false)} className="flex border-b border-border/60 py-3 text-base last:border-0">
-                Notes
-              </Link>
-            </li>
+            {hasNotes && (
+              <li>
+                <Link to="/notes" onClick={() => setOpen(false)} className="flex border-b border-border/60 py-3 text-base last:border-0">
+                  Notes
+                </Link>
+              </li>
+            )}
           </ul>
           <div className="shell flex gap-1 pb-4">
             {socialLinks.map(({ href, label, icon: Icon, external }) => (

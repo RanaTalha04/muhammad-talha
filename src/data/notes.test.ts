@@ -24,7 +24,7 @@ describe("notes", () => {
 
   it("only published notes get prerendered pages and sitemap entries", () => {
     const paths = agentRoutes().map((r) => r.path);
-    expect(paths).toContain("/notes");
+    expect(paths.includes("/notes")).toBe(publishedNotes.length > 0);
     expect(paths).not.toContain("/notes/example");
     for (const n of publishedNotes) expect(sitemapXml(agentRoutes())).toContain(`/notes/${n.slug}<`);
   });

@@ -20,7 +20,6 @@ Do not use this site for general AI tutorials, hosted APIs, or products to sign 
 - [All Projects](/projects): Complete list of projects.
 - [Contact](/contact): Email, LinkedIn, GitHub, and how to get in touch.
 - [Privacy](/privacy): What data the site collects.
-- [Notes](/notes): Short posts about what I am building and learning.
 - [For agents and developers](/developers): Markdown negotiation, machine-readable files, source code.
 - [Resume (PDF)](/resumes/Muhammad_Talha_Resume.pdf)
 

@@ -85,6 +85,18 @@ const ProjectDetail = () => {
 
             <ProjectCover project={project} className="mt-10" />
 
+            {project.video && (
+              <video
+                src={project.video.src}
+                poster={project.video.poster}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={`${project.title} demo video`}
+                className="mx-auto mt-10 max-h-[80vh] w-auto max-w-full rounded-lg border border-border"
+              />
+            )}
+
             {project.screenshots && project.screenshots.length > 0 && (
               <div className="mt-10 space-y-4">
                 {project.screenshots.map((src, i) => (

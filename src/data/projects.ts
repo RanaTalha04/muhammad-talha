@@ -7,6 +7,7 @@ import studentImg from "@/assets/Student.png";
 import insuranceImg from "@/assets/Insurance.png";
 import taskImg from "@/assets/Task-Management.png";
 import translationImg from "@/assets/Urdu-English-Translation.png";
+import statupImg from "@/assets/Statup.png";
 
 export type ProjectStatus = "completed" | "working";
 
@@ -32,6 +33,8 @@ export interface Project {
   image?: string;
   /** Optional real screenshots, shown on the detail page. */
   screenshots?: string[];
+  /** Optional demo video (path under /public), shown on the detail page. */
+  video?: { src: string; poster?: string };
 }
 
 export const projects: Project[] = [
@@ -56,6 +59,29 @@ export const projects: Project[] = [
       "FastAPI endpoints for upload, indexing, retrieval, and chat",
       "Deployed live on Render",
     ],
+    status: "completed",
+    featured: true,
+  },
+  {
+    slug: "statup",
+    image: statupImg,
+    title: "Statup: RPG Fitness App",
+    url: "https://github.com/RanaTalha04/statup",
+    platform: "Mobile App",
+    role: "Mobile Developer",
+    tools: ["React Native", "Expo", "TypeScript", "Reanimated", "Zustand", "Jest", "Vite", "Tailwind CSS"],
+    description:
+      "A fitness tracker for Android and iOS that works like an RPG. Workouts earn XP, levels, and stat points, and missing a day sends you to a penalty quest.",
+    longDescription:
+      "I wanted a workout app that made me come back every day, so I built one that plays like a game. Each day there is a quest of push-ups, sit-ups, squats, and a run, and it gets harder as your rank goes up. Logging reps earns XP. Levelling up gives stat points to spend. Guided workouts drop items when you finish them. If you miss the daily quest, the app locks you into a 15-minute penalty workout at midnight. All of the game rules live in plain TypeScript functions with unit tests, and the app saves your progress on the phone. I also built a download page that serves the Android APK from GitHub Releases and shows its SHA-256 checksum.",
+    highlights: [
+      "Built with React Native and Expo for Android and iOS, released as an APK through EAS Build",
+      "Game logic as plain, unit-tested TypeScript: XP curve, ranks, midnight reset, penalty, item drops",
+      "Animations run on the UI thread with Reanimated 4, plus haptic feedback with expo-haptics",
+      "Progress saved on the device with Zustand and AsyncStorage, plus local reminder notifications",
+      "Static download page built with Vite and Tailwind, deployed on Netlify",
+    ],
+    video: { src: "/videos/statup-demo.mp4", poster: "/videos/statup-demo-poster.jpg" },
     status: "completed",
     featured: true,
   },

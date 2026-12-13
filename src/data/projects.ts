@@ -48,8 +48,10 @@ export interface Project {
   results?: string[];
   /** Short demo: a GIF/screenshot or a video under /public. Shown above the project link. */
   demo?: { kind: "image" | "video"; src: string; poster?: string; alt?: string };
-  /** What I learned / what I'd do next, 2–3 points. */
+  /** What I learned, 2–3 points. Only Talha can write these. */
   learned?: string[];
+  /** What I'd do next, taken from the "Future improvements" list in the project's README. */
+  next?: string[];
   /** Specific hints for missing sections, shown as dev-only TODO notes. */
   placeholders?: Partial<Record<"problem" | "results" | "demo" | "learned", string>>;
 }
@@ -86,9 +88,19 @@ export const projects: Project[] = [
       "Groq LLM",
       "Answer with file + page",
     ],
+    demo: {
+      kind: "image",
+      src: "/demos/lecture-chat.webp",
+      alt: "Lecture Chat answering a question about a deep learning textbook, with four cited sources and their page numbers",
+    },
+    next: [
+      "Support file types beyond PDF",
+      "Stream answers and remember the conversation for follow-up questions",
+      "Keep uploaded documents in persistent cloud storage",
+    ],
     placeholders: {
       results: "e.g. how many test questions, % answered with the correct page",
-      demo: "demo.gif of asking a question (shown above the Live app button, since Render takes a minute to wake)",
+      demo: "a GIF of asking a question would show more than the screenshot",
     },
     status: "completed",
     featured: true,
@@ -100,7 +112,7 @@ export const projects: Project[] = [
     url: "https://github.com/RanaTalha04/Bilingual-Sentiment-Analysis-Urdu-English",
     platform: "NLP",
     role: "Data Scientist",
-    tools: ["Python", "NLP", "Transformers", "DistilBERT", "M2M100", "Pandas", "NumPy"],
+    tools: ["Python", "NLP", "Transformers", "DistilBERT", "M2M100", "Scikit-learn", "NLTK", "Pandas", "NumPy"],
     description:
       "Sentiment models for English and Urdu, trained on 160K+ Pakistani drama subtitles. 81% accuracy in English, 80% in Urdu.",
     longDescription:
@@ -116,10 +128,10 @@ export const projects: Project[] = [
       "M2M100 translation",
       "DistilBERT labelling",
       "73K+ English and Urdu sentences",
-      "Sentiment models",
+      "TF-IDF + Logistic Regression",
     ],
-    results: ["81% accuracy on English", "80% accuracy on Urdu"],
-    placeholders: { results: "baseline accuracy, F1-score, which models were compared" },
+    results: ["81% accuracy on English", "80% accuracy on Urdu", "Model: TF-IDF + Logistic Regression"],
+    placeholders: { results: "baseline accuracy and F1-score (the notebook prints a classification report)" },
     status: "completed",
     featured: true,
   },
@@ -188,20 +200,33 @@ export const projects: Project[] = [
     role: "ML Engineer",
     tools: ["Python", "Scikit-learn", "Pandas", "NumPy", "Seaborn"],
     description:
-      "Predicts cardiovascular risk from clinical data such as age, cholesterol, and blood pressure, comparing several classifiers.",
+      "Predicts heart disease risk from clinical data such as age, cholesterol, and blood pressure. Logistic Regression scored best of five models, at 87% accuracy.",
     longDescription:
-      "A supervised learning pipeline that classifies patients by cardiovascular risk using features like age, cholesterol, and blood pressure. I cleaned and scaled the data, then trained and compared Logistic Regression, Random Forest, and SVM models. Using cross-validation, the ensemble methods performed best overall.",
+      "The goal is to help with early diagnosis of heart disease by predicting risk from patient data. This supervised learning pipeline uses the UCI Heart Disease dataset, with features like age, cholesterol, and blood pressure. I cleaned and scaled the data, then trained and compared five models: Logistic Regression (87% accuracy, 0.88 F1), KNN (86%, 0.88), SVM (85%, 0.87), Naive Bayes (85%, 0.86), and Decision Tree (79%, 0.81).",
     highlights: [
       "Preprocessing and feature scaling pipeline",
-      "Compared Logistic Regression, Random Forest, and SVM",
-      "Ensemble methods scored best under cross-validation",
+      "Compared Logistic Regression, KNN, SVM, Naive Bayes, and Decision Tree",
+      "Logistic Regression scored best: 87% accuracy, 0.88 F1-score",
     ],
+    problem: "The goal is to help with early diagnosis of heart disease by predicting risk from patient data.",
     diagram: [
-      "Clinical features",
+      "UCI Heart Disease data",
       "Cleaning and scaling",
-      "Logistic Regression, Random Forest, SVM",
-      "Cross-validation",
-      "Risk class",
+      "Train and compare 5 classifiers",
+      "Logistic Regression (best)",
+      "Risk prediction",
+    ],
+    results: [
+      "Logistic Regression: 87% accuracy, 0.88 F1",
+      "KNN: 86% accuracy, 0.88 F1",
+      "SVM: 85% accuracy, 0.87 F1",
+      "Naive Bayes: 85% accuracy, 0.86 F1",
+      "Decision Tree: 79% accuracy, 0.81 F1",
+    ],
+    next: [
+      "Try deep learning models for better accuracy",
+      "Store patient predictions in a database",
+      "Add health insights and charts to the UI",
     ],
     status: "completed",
     featured: false,
@@ -229,6 +254,11 @@ export const projects: Project[] = [
       "Regression model",
       "FastAPI + Pydantic",
       "Predicted grade",
+    ],
+    next: [
+      "Add cross-validation and compare more models, like Random Forest and XGBoost",
+      "Track experiments with MLflow instead of overwriting one model file",
+      "Run tests and linting on every push with GitHub Actions",
     ],
     status: "completed",
     featured: false,
@@ -258,6 +288,7 @@ export const projects: Project[] = [
       "FastAPI response",
       "Docker image on Docker Hub",
     ],
+    next: ["Add a CI/CD pipeline", "Monitor the model and retrain it when performance drops"],
     status: "completed",
     featured: false,
   },

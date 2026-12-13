@@ -22,7 +22,7 @@ export const site = {
    * TODO(placeholder): WhatsApp number in international format, digits only (e.g. "923001234567").
    * Empty hides the WhatsApp button.
    */
-  whatsapp: "" as string,
+  whatsapp: "923256921569" as string,
   /** TODO(placeholder): Upwork/Fiverr profile URL. Empty hides the link. */
   freelanceUrl: "" as string,
   email: "rm.talha2005@gmail.com",

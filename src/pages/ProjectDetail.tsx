@@ -186,7 +186,17 @@ const ProjectDetail = () => {
             )}
           </Section>
 
-          <Section id="learned" title="What I learned and what I'd do next" hidden={!project.learned?.length}>
+          <Section
+            id="learned"
+            title={
+              project.learned?.length && project.next?.length
+                ? "What I learned and what I'd do next"
+                : project.next?.length
+                  ? "What I'd do next"
+                  : "What I learned"
+            }
+            hidden={!project.learned?.length && !project.next?.length}
+          >
             {project.learned && project.learned.length > 0 ? (
               <ul className="list-disc space-y-2 pl-5 text-lg leading-relaxed">
                 {project.learned.map((l) => (
@@ -194,7 +204,14 @@ const ProjectDetail = () => {
                 ))}
               </ul>
             ) : (
-              <Todo>{project.placeholders?.learned ?? "2–3 points: what you learned, what you'd do next"}</Todo>
+              <Todo>{project.placeholders?.learned ?? "2–3 points on what you learned"}</Todo>
+            )}
+            {project.next && project.next.length > 0 && (
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed">
+                {project.next.map((n) => (
+                  <li key={n}>{n}</li>
+                ))}
+              </ul>
             )}
           </Section>
 

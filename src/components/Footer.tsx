@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
 import { site } from "@/data/site";
 
@@ -7,6 +8,13 @@ const links = [
   { label: "LinkedIn", href: site.linkedin.url, external: true },
 ];
 
+const pages = [
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+  { label: "Privacy", to: "/privacy" },
+  { label: "Developers", to: "/developers" },
+];
+
 const Footer = () => (
   <footer className="border-t border-border">
     <div className="shell flex flex-col gap-6 py-10 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between">
@@ -14,6 +22,13 @@ const Footer = () => (
         © {new Date().getFullYear()} {site.name}
       </p>
       <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {pages.map((p) => (
+          <li key={p.to}>
+            <Link to={p.to} className="transition-colors hover:text-foreground">
+              {p.label}
+            </Link>
+          </li>
+        ))}
         {links.map((l) => (
           <li key={l.label}>
             <a

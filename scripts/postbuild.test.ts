@@ -1,0 +1,23 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { agentRoutes } from "@/agent/content";
+
+const dist = join(__dirname, "..", "dist");
+const built = existsSync(join(dist, "404.md"));
+
+/** Checks the output of `npm run build`; skipped until a build has run. */
+describe.skipIf(!built)("postbuild output", () => {
+  it.each(agentRoutes().map((r) => r.path))("%s has prerendered HTML and Markdown", (path) => {
+    const html = readFileSync(join(dist, path, "index.html"), "utf8");
+    expect(html).not.toContain('<div id="root"></div>');
+    expect(html).toMatch(/<script type="module"[^>]*src="\/assets\//);
+    expect(readFileSync(join(dist, path, "index.md"), "utf8").length).toBeGreaterThan(100);
+  });
+
+  it("writes a noindex 404 page and a Markdown 404 body, with no SPA catch-all", () => {
+    expect(readFileSync(join(dist, "404.html"), "utf8")).toContain('content="noindex"');
+    expect(readFileSync(join(dist, "404.md"), "utf8")).toContain("/llms.txt");
+    expect(readFileSync(join(dist, "_redirects"), "utf8")).toMatch(/^\/\*\s+\/404\.html\s+404$/m);
+  });
+});

@@ -1,0 +1,20 @@
+{
+  "name": "talhashahid",
+  "version": "1.0.0",
+  "description": "Read Muhammad Talha's AI engineer portfolio (projects, experience, contact) as Markdown in the terminal.",
+  "type": "module",
+  "bin": {
+    "talhashahid": "bin/talhashahid.js"
+  },
+  "files": [
+    "bin",
+    "lib.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["portfolio", "ai-engineer", "nlp", "rag", "cli", "llms-txt"],
+  "author": "Muhammad Talha <rm.talha2005@gmail.com> (https://talhashahid.netlify.app)",
+  "homepage": "https://talhashahid.netlify.app/developers",
+  "license": "MIT"
+}

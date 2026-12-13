@@ -1,23 +1,5 @@
 import SectionHeading from "@/components/SectionHeading";
-
-const focusAreas = [
-  {
-    title: "Machine learning",
-    description: "Classifiers and regressors in Scikit-learn, like a heart disease model I tuned to 87% accuracy.",
-  },
-  {
-    title: "NLP",
-    description: "Sentiment analysis and translation on 160K+ Pakistani drama subtitles in Urdu and English.",
-  },
-  {
-    title: "Generative AI",
-    description: "RAG with LangChain and ChromaDB, and assistants running on local models through Ollama.",
-  },
-  {
-    title: "Deployment",
-    description: "FastAPI services packaged with Docker, and a live app on Render.",
-  },
-];
+import { focusAreas } from "@/data/profile";
 
 const About = () => (
   <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">

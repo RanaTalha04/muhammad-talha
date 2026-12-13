@@ -23,7 +23,7 @@ export const site = {
    * Empty hides the WhatsApp button.
    */
   whatsapp: "923256921569" as string,
-  /** TODO(placeholder): Upwork/Fiverr profile URL. Empty hides the link. */
+  /** Optional Upwork/Fiverr profile URL. Empty hides the link. */
   freelanceUrl: "" as string,
   email: "rm.talha2005@gmail.com",
   github: { url: "https://github.com/RanaTalha04", handle: "RanaTalha04" },

@@ -152,7 +152,6 @@ const Contact = () => {
                 </p>
               </>
             )}
-            {!site.freelanceUrl && <Todo>Upwork/Fiverr profile URL (site.freelanceUrl), or remove this note</Todo>}
             <p className="label mt-4">{site.location}</p>
           </div>
 

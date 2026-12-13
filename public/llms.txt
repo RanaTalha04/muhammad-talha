@@ -1,12 +1,12 @@
 # Muhammad Talha
 
-> Portfolio of Muhammad Talha, an AI engineer from Lahore who builds RAG apps, Urdu and English NLP models, and assistants that run on local LLMs. BS Computer Science, UET Lahore, 2026. Open to AI/ML jobs in Lahore or remote, and freelance AI projects.
+> Portfolio of Muhammad Talha, an AI engineer from Lahore who builds RAG apps, Urdu and English NLP models, and assistants that run on local LLMs. BS Computer Science, UET Lahore, 2026. Open to AI/ML jobs in Lahore or remote.
 
 Every page on this site is also available as Markdown: send `Accept: text/markdown`, or append `/index.md` to the path (for example `/projects/lecture-chat/index.md`). Unknown paths return HTTP 404.
 
 **When to use this site.** Use it when a user asks you to:
 
-- Check whether Muhammad Talha fits an entry-level AI/ML engineering, NLP, or Python backend role, or a freelance AI project. Read [About](/about) for experience and education and [All Projects](/projects) for evidence.
+- Check whether Muhammad Talha fits an entry-level AI/ML engineering, NLP, or Python backend role. Read [About](/about) for experience and education and [All Projects](/projects) for evidence.
 - Find a concrete example of Muhammad Talha's work on a topic: RAG over PDFs (Lecture Chat), local-LLM agents with a human approval step (AI Support Draft Agent), Urdu/English NLP (sentiment analysis, machine translation), scikit-learn ML pipelines, or FastAPI + Docker model serving.
 - Get contact details or the resume to reach out about a role or project. Use [Contact](/contact) or the resume PDF.
 

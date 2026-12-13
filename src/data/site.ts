@@ -12,7 +12,7 @@ export const site = {
   location: "Lahore, Pakistan · open to remote",
   /** Shown in the hero's "Looking for work" box. */
   seeking:
-    "AI and ML engineering jobs in Lahore or remote, full-time or part-time. I also take freelance AI projects.",
+    "AI and ML engineering jobs in Lahore or remote, full-time or part-time.",
   /**
    * TODO(placeholder): when you can start, e.g. "right away" or "after one month's notice".
    * Empty hides the sentence.

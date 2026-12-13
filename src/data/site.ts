@@ -17,7 +17,7 @@ export const site = {
    * TODO(placeholder): when you can start, e.g. "right away" or "after one month's notice".
    * Empty hides the sentence.
    */
-  startDate: "" as string,
+  startDate: "right away" as string,
   /**
    * TODO(placeholder): WhatsApp number in international format, digits only (e.g. "923001234567").
    * Empty hides the WhatsApp button.

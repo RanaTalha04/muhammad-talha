@@ -1,10 +1,11 @@
 import { certifications } from "@/data/certifications";
+import { SITE_URL } from "@/data/url";
 
 /** Single source of truth for personal details and contact links. */
 export const site = {
   name: "Muhammad Talha",
-  /** Public site origin, no trailing slash. Also update index.html, sitemap.xml and robots.txt. */
-  url: "https://talhashahid.netlify.app",
+  /** Public site origin; change it in src/data/url.ts. */
+  url: SITE_URL,
   title: "AI Engineer",
   location: "Lahore, Pakistan · open to remote",
   /** Shown in the hero's "Currently seeking" callout. */

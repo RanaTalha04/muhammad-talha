@@ -1,13 +1,13 @@
-import lectureChat from "@/assets/lecture-chat.png";
-import sentimentImg from "@/assets/Sentimental-analysis.png";
-import fypImg from "@/assets/FYP.png";
-import aiSupportImg from "@/assets/AI-support.png";
-import clinicalImg from "@/assets/Clinical.png";
-import studentImg from "@/assets/Student.png";
-import insuranceImg from "@/assets/Insurance.png";
-import taskImg from "@/assets/Task-Management.png";
-import translationImg from "@/assets/Urdu-English-Translation.png";
-import statupImg from "@/assets/Statup.png";
+import lectureChat from "@/assets/lecture-chat.webp";
+import sentimentImg from "@/assets/Sentimental-analysis.webp";
+import fypImg from "@/assets/FYP.webp";
+import aiSupportImg from "@/assets/AI-support.webp";
+import clinicalImg from "@/assets/Clinical.webp";
+import studentImg from "@/assets/Student.webp";
+import insuranceImg from "@/assets/Insurance.webp";
+import taskImg from "@/assets/Task-Management.webp";
+import translationImg from "@/assets/Urdu-English-Translation.webp";
+import statupImg from "@/assets/Statup.webp";
 
 export type ProjectStatus = "completed" | "working";
 

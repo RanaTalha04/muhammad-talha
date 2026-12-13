@@ -115,6 +115,7 @@ const projectRoute = (p: Project): AgentRoute => ({
   title: `${p.title} · ${site.name}`,
   description: p.description,
   type: "article",
+  ...(p.image ? { image: `/og/${p.slug}.jpg`, imageAlt: `${p.title} preview` } : {}),
   markdown: page(
     `# ${p.title}`,
     `${p.platform} · ${p.role} · ${p.status === "completed" ? "Completed" : "In progress"}`,

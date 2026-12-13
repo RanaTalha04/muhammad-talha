@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
+import { site } from "@/data/site";
 
 const NotFound = () => (
   <main className="flex min-h-screen items-center bg-background">
-    <Helmet>
-      <title>Page not found · Muhammad Talha</title>
-      <meta name="robots" content="noindex" />
-    </Helmet>
+    <Seo title={`Page not found · ${site.name}`} description="This page does not exist." path="/404" noindex />
     <div className="shell">
       <p className="label mb-4">404</p>
       <h1 className="text-heading-1 font-semibold">This page doesn't exist.</h1>

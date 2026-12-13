@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
+import { getRoute } from "@/agent/content";
 import { getProjectBySlug, statusLabel } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -30,6 +32,12 @@ const ProjectDetail = () => {
   if (!project) {
     return (
       <div className="min-h-screen bg-background">
+        <Seo
+          title={`Project not found · ${site.name}`}
+          description="This project page does not exist."
+          path="/404"
+          noindex
+        />
         {topBar}
         <main className="shell py-24">
           <p className="label mb-4">404</p>
@@ -51,14 +59,8 @@ const ProjectDetail = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo {...getRoute(`/projects/${project.slug}`)} />
       <Helmet>
-        <title>{`${project.title} · Muhammad Talha`}</title>
-        <meta name="description" content={project.description} />
-        <link rel="canonical" href={url} />
-        <meta property="og:title" content={`${project.title} · Muhammad Talha`} />
-        <meta property="og:description" content={project.description} />
-        <meta property="og:url" content={url} />
-        <meta property="og:type" content="article" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

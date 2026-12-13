@@ -16,6 +16,10 @@ export interface AgentRoute {
   title: string;
   description: string;
   markdown: string;
+  /** Social preview image path; defaults to the generic card. */
+  image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
 }
 
 const abs = (path: string) => `${site.url}${path}`;
@@ -110,6 +114,7 @@ const projectRoute = (p: Project): AgentRoute => ({
   path: `/projects/${p.slug}`,
   title: `${p.title} · ${site.name}`,
   description: p.description,
+  type: "article",
   markdown: page(
     `# ${p.title}`,
     `${p.platform} · ${p.role} · ${p.status === "completed" ? "Completed" : "In progress"}`,
@@ -223,6 +228,16 @@ export const notFoundMarkdown = page(
     `- [Sitemap](${abs("/sitemap.xml")})`,
   ].join("\n"),
 );
+
+let cache: AgentRoute[] | undefined;
+
+/** The route for a path, for page head tags. */
+export const getRoute = (path: string): AgentRoute => {
+  cache ??= agentRoutes();
+  const route = cache.find((r) => r.path === path);
+  if (!route) throw new Error(`No agent route for ${path}`);
+  return route;
+};
 
 export const agentRoutes = (): AgentRoute[] => [
   home(),

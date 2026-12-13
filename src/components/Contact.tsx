@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import SectionHeading from "@/components/SectionHeading";
 import { useToast } from "@/hooks/use-toast";
 import { site } from "@/data/site";
+import { HONEYPOT, isBot, validate, type Errors, type Fields, type Status } from "@/lib/contact";
 
 // EmailJS identifiers. The public key is meant to be exposed in the browser.
 const EMAILJS = {
@@ -21,25 +22,12 @@ const channels = [
   { label: "GitHub", value: site.github.handle, href: site.github.url, external: true },
 ];
 
-type Fields = { name: string; email: string; message: string };
-type Errors = Partial<Record<keyof Fields, string>>;
-type Status = "idle" | "sending" | "success" | "error";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const validate = (f: Fields): Errors => {
-  const errors: Errors = {};
-  if (!f.name.trim()) errors.name = "Please enter your name.";
-  if (!EMAIL_RE.test(f.email.trim())) errors.email = "Please enter a valid email address.";
-  if (f.message.trim().length < 10) errors.message = "Please write at least a short message (10+ characters).";
-  return errors;
-};
-
 const Contact = () => {
   const { toast } = useToast();
   const [fields, setFields] = useState<Fields>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [honeypot, setHoneypot] = useState("");
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -55,6 +43,12 @@ const Contact = () => {
     if (Object.keys(found).length > 0) {
       const first = Object.keys(found)[0];
       document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
+
+    if (isBot(honeypot)) {
+      setStatus("success");
+      setFields({ name: "", email: "", message: "" });
       return;
     }
 
@@ -173,6 +167,20 @@ const Contact = () => {
               </label>
               <Textarea rows={6} placeholder="What are you working on?" {...fieldProps("message")} />
               {fieldError("message")}
+            </div>
+
+            {/* Honeypot: hidden from people and screen readers; see isBot(). */}
+            <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <label htmlFor={`contact-${HONEYPOT}`}>Leave this field empty</label>
+              <input
+                id={`contact-${HONEYPOT}`}
+                name={HONEYPOT}
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">

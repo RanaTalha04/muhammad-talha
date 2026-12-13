@@ -10,6 +10,8 @@ import Certifications from "@/components/Certifications";
 import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
+import { getRoute } from "@/agent/content";
 
 const Index = () => {
   const { hash } = useLocation();
@@ -24,6 +26,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo {...getRoute("/")} />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />

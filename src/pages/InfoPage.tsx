@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowLeft } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
-import { agentRoutes, markdownToHtml } from "@/agent/content";
-import { site } from "@/data/site";
+import Seo from "@/components/Seo";
+import { getRoute, markdownToHtml } from "@/agent/content";
 
 export type InfoPath = "/about" | "/contact" | "/privacy" | "/developers";
 
@@ -32,20 +31,13 @@ const sections: Partial<Record<InfoPath, ReactNode>> = {
 
 /** Standalone trust pages (/about, /contact, /privacy, /developers). */
 const InfoPage = ({ path }: { path: InfoPath }) => {
-  const route = agentRoutes().find((r) => r.path === path)!;
+  const route = getRoute(path);
   const [heading, ...rest] = route.markdown.split("\n\n");
   const lead = rest[0]?.replace(/^> /, "") ?? "";
 
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>{route.title}</title>
-        <meta name="description" content={route.description} />
-        <link rel="canonical" href={`${site.url}${path}`} />
-        <meta property="og:title" content={route.title} />
-        <meta property="og:description" content={route.description} />
-        <meta property="og:url" content={`${site.url}${path}`} />
-      </Helmet>
+      <Seo {...route} />
 
       <header className="border-b border-border">
         <div className="shell flex h-16 items-center justify-between">

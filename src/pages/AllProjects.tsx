@@ -5,6 +5,8 @@ import { ArrowLeft } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
 import ThemeToggle from "@/components/ThemeToggle";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
+import { getRoute } from "@/agent/content";
 import { projects, type ProjectStatus } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { site } from "@/data/site";
@@ -26,16 +28,8 @@ const AllProjects = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo {...getRoute("/projects")} />
       <Helmet>
-        <title>All Projects · Muhammad Talha</title>
-        <meta
-          name="description"
-          content="Complete list of Muhammad Talha's machine learning, NLP, generative AI, and backend projects."
-        />
-        <link rel="canonical" href={`${site.url}/projects`} />
-        <meta property="og:title" content="All Projects · Muhammad Talha" />
-        <meta property="og:description" content="Machine learning, NLP, and data science projects by Muhammad Talha." />
-        <meta property="og:url" content={`${site.url}/projects`} />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",

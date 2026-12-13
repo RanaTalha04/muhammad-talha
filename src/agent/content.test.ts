@@ -55,21 +55,28 @@ describe("markdownToHtml", () => {
 
 describe("renderPage", () => {
   const template =
-    '<html><head><title>Old</title><meta name="description" content="old" /><link rel="canonical" href="x" /></head><body><div id="root"></div></body></html>';
+    '<html><head><title>Old</title><meta property="og:site_name" content="x" /></head><body><div id="root"></div></body></html>';
+  const count = (html: string, needle: string) => html.split(needle).length - 1;
 
-  it("fills #root, title, description, canonical and the Markdown alternate link", () => {
-    const route = routes.find((r) => r.path === "/projects")!;
+  it("writes one set of per-route head tags and fills #root", () => {
+    const route = routes.find((r) => r.path === "/projects/lecture-chat")!;
     const html = renderPage(template, route);
-    expect(html).toContain(`<title>${route.title}</title>`);
-    expect(html).toContain('href="https://talhashahid.netlify.app/projects"');
-    expect(html).toContain('<link rel="alternate" type="text/markdown" href="/projects/index.md" />');
+    expect(count(html, "<title")).toBe(1);
+    expect(html).toContain(`<title data-rh="true">${route.title.replace(/&/g, "&amp;")}</title>`);
+    for (const tag of ['property="og:title"', 'property="og:url"', 'property="og:description"', 'rel="canonical"', 'name="description"']) {
+      expect(count(html, tag)).toBe(1);
+    }
+    expect(html).toContain('rel="canonical" href="https://talhashahid.netlify.app/projects/lecture-chat"');
+    expect(html).toContain('property="og:type" content="article"');
+    expect(html).toContain('<link rel="alternate" type="text/markdown" href="/projects/lecture-chat/index.md" />');
     expect(html).not.toContain('<div id="root"></div>');
-    expect(html).toContain("<h1>All projects</h1>");
+    expect(html).toContain("<h1>Lecture Chat</h1>");
   });
 
-  it("marks the 404 page noindex", () => {
+  it("marks the 404 page noindex, without a canonical", () => {
     const html = renderPage(template, { ...routes[0], path: "/404", noindex: true });
-    expect(html).toContain('<meta name="robots" content="noindex" />');
+    expect(html).toContain('name="robots" content="noindex"');
+    expect(html).not.toContain('rel="canonical"');
   });
 });
 

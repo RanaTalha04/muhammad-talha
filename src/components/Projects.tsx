@@ -6,6 +6,7 @@ import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
+import { counterText, visibleRange } from "@/lib/carousel";
 
 const featured = projects.filter((p) => p.featured);
 
@@ -27,6 +28,7 @@ const controlButton =
 const Projects = () => {
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
+  const [inView, setInView] = useState<number[]>([]);
   const [snapCount, setSnapCount] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -39,14 +41,15 @@ const Projects = () => {
     if (!api) return;
     const sync = () => {
       setSelected(api.selectedScrollSnap());
+      setInView(api.slidesInView());
       setSnapCount(api.scrollSnapList().length);
       setCanPrev(api.canScrollPrev());
       setCanNext(api.canScrollNext());
     };
     sync();
-    api.on("select", sync).on("reInit", sync);
+    api.on("select", sync).on("reInit", sync).on("slidesInView", sync);
     return () => {
-      api.off("select", sync).off("reInit", sync);
+      api.off("select", sync).off("reInit", sync).off("slidesInView", sync);
     };
   }, [api]);
 
@@ -54,7 +57,7 @@ const Projects = () => {
   const prev = useCallback(() => goTo(selected - 1), [goTo, selected]);
   const next = useCallback(() => goTo(selected + 1), [goTo, selected]);
 
-  const pad = (n: number) => String(n).padStart(2, "0");
+  const counter = counterText(visibleRange(inView, featured.length));
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="border-t border-border py-24 md:py-32">
@@ -68,11 +71,10 @@ const Projects = () => {
         >
           <div className="flex shrink-0 items-center gap-4 md:pb-1">
             <p className="label whitespace-nowrap tabular-nums" aria-live="polite" aria-atomic="true">
-              <span className="sr-only">Showing position </span>
-              <span className="text-foreground">{pad(selected + 1)}</span>
-              <span aria-hidden> / </span>
-              <span className="sr-only"> of </span>
-              {pad(Math.max(snapCount, 1))}
+              <span aria-hidden>
+                <span className="text-foreground">{counter.range}</span> / {counter.total}
+              </span>
+              <span className="sr-only">{counter.spoken}</span>
             </p>
             <div className="flex gap-2">
               <button
@@ -102,7 +104,7 @@ const Projects = () => {
         <Carousel
           id="project-carousel"
           setApi={setApi}
-          opts={{ align: "start", containScroll: "trimSnaps", loop: false, duration: 28 }}
+          opts={{ align: "start", containScroll: "trimSnaps", loop: false, duration: 28, inViewThreshold: 0.6 }}
           aria-label="Featured projects"
         >
           <CarouselContent className="-ml-5">

@@ -13,6 +13,9 @@ describe.skipIf(!built)("postbuild output", () => {
     expect(html).not.toContain('<div id="root"></div>');
     expect(html).toMatch(/<script type="module"[^>]*src="\/assets\//);
     expect(readFileSync(join(dist, path, "index.md"), "utf8").length).toBeGreaterThan(100);
+    for (const tag of ['property="og:title"', 'property="og:url"', 'rel="canonical"', "<title"]) {
+      expect(html.split(tag).length - 1, `${path} ${tag}`).toBe(1);
+    }
   });
 
   it("writes a noindex 404 page and a Markdown 404 body, with no SPA catch-all", () => {

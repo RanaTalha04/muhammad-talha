@@ -27,11 +27,11 @@ const Hero = () => (
             <em className="font-medium not-italic text-primary">Python, Transformers and FastAPI</em>.
           </p>
 
-          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+          {/* <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
             My latest one is Lecture Chat, a RAG app that answers questions from my lecture PDFs. Before that I
             trained sentiment models on Urdu and English drama subtitles, and built an offline voice assistant for
             my final year project.
-          </p>
+          </p> */}
 
           <ul aria-label="Focus areas" className="mt-8 grid max-w-xl gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
             {focusAreas.map((area) => (

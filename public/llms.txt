@@ -1,6 +1,6 @@
 # Muhammad Talha
 
-> Portfolio of Muhammad Talha, an AI Engineer and Computer Science graduate (UET Lahore, 2026) building ML pipelines, NLP systems for Urdu and English, RAG applications, and FastAPI services with Python. Based in Lahore, Pakistan; open to remote work.
+> Portfolio of Muhammad Talha, an AI engineer from Lahore who builds RAG apps, Urdu and English NLP models, and assistants that run on local LLMs. BS Computer Science, UET Lahore, 2026. Open to AI/ML jobs in Lahore or remote, and freelance AI projects.
 
 Every page on this site is also available as Markdown: send `Accept: text/markdown`, or append `/index.md` to the path (for example `/projects/lecture-chat/index.md`). Unknown paths return HTTP 404.
 
@@ -25,15 +25,17 @@ Do not use this site for general AI tutorials, hosted APIs, or products to sign 
 
 ## Projects
 - [Lecture Chat](/projects/lecture-chat): PDF-based RAG app for querying lecture notes with FastAPI, LangChain, ChromaDB, and Groq.
-- [Statup: RPG Fitness App](/projects/statup): React Native fitness tracker that turns workouts into an RPG with XP, levels, and penalty quests.
-- [Next-Gen AI Desktop Assistant](/projects/next-gen-ai-desktop-assistant): Final year project. Offline voice-and-text desktop assistant on local LLMs (Ollama, Gemma 3) with ChromaDB memory.
+- [Sentiment Analysis on Pakistani Drama Subtitles](/projects/sentiment-analysis-pakistani-dramas): Multilingual sentiment models on 160K+ Urdu/English subtitles.
 - [AI Support Draft Agent](/projects/customer-service-draft-agent-with-approval-gate): CLI prototype drafting support replies with a local LLM (Llama 3.2) behind a human approval gate.
+- [Next-Gen AI Desktop Assistant](/projects/next-gen-ai-desktop-assistant): Final year project. Offline voice-and-text desktop assistant on local LLMs (Ollama, Gemma 3) with ChromaDB memory.
 - [Clinical Risk Classification System](/projects/clinical-risk-classification): Supervised ML pipeline classifying cardiovascular risk from clinical features.
 - [Student Performance Predictor](/projects/student-performance-predictor): Final-grade regression model served through FastAPI.
 - [Insurance Premium Category Predictor](/projects/insurance-premium-predictor): FastAPI + Docker inference service for Random Forest premium prediction.
 - [Task Management Application](/projects/task-management-application): FastAPI REST backend with JWT auth and PostgreSQL.
-- [Sentiment Analysis on Pakistani Drama Subtitles](/projects/sentiment-analysis-pakistani-dramas): Multilingual sentiment models on 160K+ Urdu/English subtitles.
 - [Urdu-to-English Machine Translation](/projects/urdu-english-translation): M2M100 translation pipeline reaching BLEU 57 on a subtitle corpus.
+
+## Other projects
+- [Statup: RPG Fitness App](/projects/statup): React Native fitness tracker that turns workouts into an RPG with XP, levels, and penalty quests.
 
 ## Contact
 - Email: rm.talha2005@gmail.com

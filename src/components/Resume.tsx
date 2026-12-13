@@ -12,7 +12,7 @@ const Resume = () => (
           <span>Resume</span>
         </p>
         <h2 id="resume-title" className="text-heading-1 font-semibold">
-          The one-page version.
+          Resume
         </h2>
         <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">
           Education, skills, and projects in a single PDF.

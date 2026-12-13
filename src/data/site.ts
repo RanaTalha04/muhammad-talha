@@ -8,9 +8,21 @@ export const site = {
   url: SITE_URL,
   title: "AI Engineer",
   location: "Lahore, Pakistan · open to remote",
-  /** Shown in the hero's "Currently seeking" callout. */
+  /** Shown in the hero's "Looking for work" box. */
   seeking:
-    "Full-time, part-time roles in AI engineering, machine learning. Also open to freelance AI projects.",
+    "AI and ML engineering jobs in Lahore or remote, full-time or part-time. I also take freelance AI projects.",
+  /**
+   * TODO(placeholder): when you can start, e.g. "right away" or "after one month's notice".
+   * Empty hides the sentence.
+   */
+  startDate: "" as string,
+  /**
+   * TODO(placeholder): WhatsApp number in international format, digits only (e.g. "923001234567").
+   * Empty hides the WhatsApp button.
+   */
+  whatsapp: "" as string,
+  /** TODO(placeholder): Upwork/Fiverr profile URL. Empty hides the link. */
+  freelanceUrl: "" as string,
   email: "rm.talha2005@gmail.com",
   github: { url: "https://github.com/RanaTalha04", handle: "RanaTalha04" },
   linkedin: { url: "https://www.linkedin.com/in/muhammadtaalhaa/", handle: "muhammadtaalhaa" },
@@ -31,7 +43,7 @@ export const navSections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  ...(certifications.length > 0 ? ([{ id: "certifications", label: "Certifications" }] as const) : []),
+  ...(certifications.length > 0 ? ([{ id: "certifications", label: "Certificates" }] as const) : []),
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ] as const;

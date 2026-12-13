@@ -12,8 +12,7 @@ const Certifications = () => {
           index="05"
           label="Certifications"
           id="certifications-title"
-          title="Always learning."
-          lede="Courses and certificates that back up the skills above."
+          title="Certificates"
         />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {certifications.map((cert) => (

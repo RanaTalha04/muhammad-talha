@@ -41,7 +41,7 @@ const ProjectDetail = () => {
         {topBar}
         <main className="shell py-24">
           <p className="label mb-4">404</p>
-          <h1 className="text-heading-1 font-semibold">Project not found.</h1>
+          <h1 className="text-heading-1 font-semibold">Project not found</h1>
           <p className="mt-4 text-muted-foreground">
             It may have been renamed.{" "}
             <Link to="/projects" className="text-link">

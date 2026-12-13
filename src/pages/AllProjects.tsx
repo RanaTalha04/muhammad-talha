@@ -19,12 +19,16 @@ const filterLabels: Record<Filter, string> = {
   working: "In progress",
 };
 
-const countFor = (f: Filter) => (f === "all" ? projects.length : projects.filter((p) => p.status === f).length);
+/** Non-AI work goes under "Other projects", outside the filters. */
+const aiProjects = projects.filter((p) => p.category !== "other");
+const otherProjects = projects.filter((p) => p.category === "other");
+
+const countFor = (f: Filter) => (f === "all" ? aiProjects.length : aiProjects.filter((p) => p.status === f).length);
 
 const AllProjects = () => {
   const [filter, setFilter] = useState<Filter>("all");
   const filters = (["all", "completed", "working"] as Filter[]).filter((f) => f === "all" || countFor(f) > 0);
-  const filtered = projects.filter((p) => filter === "all" || p.status === filter);
+  const filtered = aiProjects.filter((p) => filter === "all" || p.status === filter);
 
   return (
     <div className="min-h-screen bg-background">
@@ -55,7 +59,7 @@ const AllProjects = () => {
 
       <main className="shell py-16 md:py-24">
         <p className="label mb-5">Archive</p>
-        <h1 className="text-heading-1 font-semibold">All projects.</h1>
+        <h1 className="text-heading-1 font-semibold">All projects</h1>
         <p className="mt-4 max-w-xl text-lg text-muted-foreground">
           Everything I've built, from ML pipelines to NLP research and backend services.
         </p>
@@ -92,6 +96,21 @@ const AllProjects = () => {
 
         {filtered.length === 0 && (
           <p className="py-16 text-center text-muted-foreground">No projects in this category yet.</p>
+        )}
+
+        {otherProjects.length > 0 && (
+          <section aria-labelledby="other-projects" className="mt-20">
+            <h2 id="other-projects" className="text-2xl font-semibold tracking-tight">
+              Other projects
+            </h2>
+            <ul className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {otherProjects.map((project, i) => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} index={aiProjects.length + i} />
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </main>
       <Footer />

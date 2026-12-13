@@ -45,7 +45,7 @@ const Experience = () => (
         index="02"
         label="Experience & education"
         id="experience-title"
-        title="Work so far."
+        title="Experience and education"
         lede="My current role, the hands-on machine learning training behind my move into AI engineering, and my degree."
       />
 

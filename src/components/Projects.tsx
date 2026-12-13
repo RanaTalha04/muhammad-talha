@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/data/projects";
+import { featuredProjects, projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { counterText, visibleRange } from "@/lib/carousel";
 
-const featured = projects.filter((p) => p.featured);
+const featured = featuredProjects;
 
 const usePrefersReducedMotion = () => {
   const [reduced, setReduced] = useState(false);
@@ -66,8 +66,8 @@ const Projects = () => {
           index="03"
           label="Selected work"
           id="projects-title"
-          title="Featured projects."
-          lede="Retrieval, language models, and machine learning systems, each with source code or a live demo."
+          title="Projects"
+          lede="Each one has the code or a live demo. Click a project to see how it works and how well it did."
         >
           <div className="flex shrink-0 items-center gap-4 md:pb-1">
             <p className="label whitespace-nowrap tabular-nums" aria-live="polite" aria-atomic="true">

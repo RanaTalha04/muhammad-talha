@@ -29,6 +29,8 @@ export interface Project {
   highlights?: string[];
   status: ProjectStatus;
   featured?: boolean;
+  /** "other" lists the project under "Other projects" (non-AI work). Default "ai". */
+  category?: "ai" | "other";
   /** Cover image for cards; a generated placeholder is shown when unset. */
   image?: string;
   /** Optional real screenshots, shown on the detail page. */
@@ -63,30 +65,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "statup",
-    image: statupImg,
-    title: "Statup: RPG Fitness App",
-    url: "https://statup-self.netlify.app/",
-    linkLabel: "Live app",
-    platform: "Mobile App",
-    role: "Mobile Developer",
-    tools: ["React Native", "Expo", "TypeScript", "Reanimated", "Zustand", "Jest", "Vite", "Tailwind CSS"],
-    description:
-      "A fitness tracker for Android and iOS that works like an RPG. Workouts earn XP, levels, and stat points, and missing a day sends you to a penalty quest.",
-    longDescription:
-      "I wanted a workout app that made me come back every day, so I built one that plays like a game. Each day there is a quest of push-ups, sit-ups, squats, and a run, and it gets harder as your rank goes up. Logging reps earns XP. Levelling up gives stat points to spend. Guided workouts drop items when you finish them. If you miss the daily quest, the app locks you into a 15-minute penalty workout at midnight. All of the game rules live in plain TypeScript functions with unit tests, and the app saves your progress on the phone. I also built a download page that serves the Android APK from GitHub Releases and shows its SHA-256 checksum.",
-    highlights: [
-      "Built with React Native and Expo for Android and iOS, released as an APK through EAS Build",
-      "Game logic as plain, unit-tested TypeScript: XP curve, ranks, midnight reset, penalty, item drops",
-      "Animations run on the UI thread with Reanimated 4, plus haptic feedback with expo-haptics",
-      "Progress saved on the device with Zustand and AsyncStorage, plus local reminder notifications",
-      "Static download page built with Vite and Tailwind, deployed on Netlify",
-    ],
-    video: { src: "/videos/statup-demo.mp4", poster: "/videos/statup-demo-poster.jpg" },
-    status: "completed",
-    featured: true,
-  },
-  {
     slug: "sentiment-analysis-pakistani-dramas",
     image: sentimentImg,
     title: "Sentiment Analysis on Pakistani Drama Subtitles",
@@ -102,27 +80,6 @@ export const projects: Project[] = [
       "Dataset built from 160K+ drama subtitles",
       "73K+ English and Urdu sentences labelled with DistilBERT and M2M100",
       "81% accuracy on English, 80% on Urdu",
-    ],
-    status: "completed",
-    featured: true,
-  },
-  {
-    slug: "next-gen-ai-desktop-assistant",
-    image: fypImg,
-    title: "Next-Gen AI Desktop Assistant",
-    url: "https://github.com/RanaTalha04/GemServe",
-    platform: "AI & Desktop",
-    role: "UI & Task Management",
-    tools: ["Python", "Ollama", "Gemma 3", "ChromaDB", "PySide6", "WhisperFlow", "NLTK"],
-    description:
-      "My final year project: a desktop assistant you can talk or type to. It runs on local LLMs, works offline, and remembers past conversations.",
-    longDescription:
-      "GemServe is the desktop assistant my team and I built for our final year project. You can speak or type to it, and it can manage files, open and control applications, and carry out multi-step tasks. It runs Gemma 3 locally through Ollama, so nothing leaves your machine, and it stores long-term memory in ChromaDB so it can refer back to earlier conversations. I worked on the PySide6 interface and the task management logic.",
-    highlights: [
-      "Voice and text input, running on local LLMs through Ollama",
-      "File management, app control, and multi-step tasks",
-      "Long-term memory in ChromaDB",
-      "Fully offline, so user data stays on the device",
     ],
     status: "completed",
     featured: true,
@@ -144,6 +101,27 @@ export const projects: Project[] = [
       "Drafts replies using the order context",
       "Every draft needs human approval",
       "Runs locally with Llama 3.2 through Ollama",
+    ],
+    status: "completed",
+    featured: true,
+  },
+  {
+    slug: "next-gen-ai-desktop-assistant",
+    image: fypImg,
+    title: "Next-Gen AI Desktop Assistant",
+    url: "https://github.com/RanaTalha04/GemServe",
+    platform: "AI & Desktop",
+    role: "UI & Task Management",
+    tools: ["Python", "Ollama", "Gemma 3", "ChromaDB", "PySide6", "WhisperFlow", "NLTK"],
+    description:
+      "My final year project: a desktop assistant you can talk or type to. It runs on local LLMs, works offline, and remembers past conversations.",
+    longDescription:
+      "GemServe is the desktop assistant my team and I built for our final year project. You can speak or type to it, and it can manage files, open and control applications, and carry out multi-step tasks. It runs Gemma 3 locally through Ollama, so nothing leaves your machine, and it stores long-term memory in ChromaDB so it can refer back to earlier conversations. I worked on the PySide6 interface and the task management logic.",
+    highlights: [
+      "Voice and text input, running on local LLMs through Ollama",
+      "File management, app control, and multi-step tasks",
+      "Long-term memory in ChromaDB",
+      "Fully offline, so user data stays on the device",
     ],
     status: "completed",
     featured: true,
@@ -245,7 +223,35 @@ export const projects: Project[] = [
     status: "completed",
     featured: false,
   },
+  {
+    slug: "statup",
+    image: statupImg,
+    title: "Statup: RPG Fitness App",
+    url: "https://statup-self.netlify.app/",
+    linkLabel: "Live app",
+    platform: "Mobile App",
+    role: "Mobile Developer",
+    tools: ["React Native", "Expo", "TypeScript", "Reanimated", "Zustand", "Jest", "Vite", "Tailwind CSS"],
+    description:
+      "A fitness tracker for Android and iOS that works like an RPG. Workouts earn XP, levels, and stat points, and missing a day sends you to a penalty quest.",
+    longDescription:
+      "I wanted a workout app that made me come back every day, so I built one that plays like a game. Each day there is a quest of push-ups, sit-ups, squats, and a run, and it gets harder as your rank goes up. Logging reps earns XP. Levelling up gives stat points to spend. Guided workouts drop items when you finish them. If you miss the daily quest, the app locks you into a 15-minute penalty workout at midnight. All of the game rules live in plain TypeScript functions with unit tests, and the app saves your progress on the phone. I also built a download page that serves the Android APK from GitHub Releases and shows its SHA-256 checksum.",
+    highlights: [
+      "Built with React Native and Expo for Android and iOS, released as an APK through EAS Build",
+      "Game logic as plain, unit-tested TypeScript: XP curve, ranks, midnight reset, penalty, item drops",
+      "Animations run on the UI thread with Reanimated 4, plus haptic feedback with expo-haptics",
+      "Progress saved on the device with Zustand and AsyncStorage, plus local reminder notifications",
+      "Static download page built with Vite and Tailwind, deployed on Netlify",
+    ],
+    video: { src: "/videos/statup-demo.mp4", poster: "/videos/statup-demo-poster.jpg" },
+    status: "completed",
+    featured: false,
+    category: "other",
+  },
 ];
+
+/** Featured projects, in array order. Kept to AI work. */
+export const featuredProjects = projects.filter((p) => p.featured && p.category !== "other");
 
 export const getProjectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
 

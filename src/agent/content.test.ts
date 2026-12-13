@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { agentRoutes, markdownToHtml, notFoundMarkdown } from "@/agent/content";
 import { renderPage } from "@/agent/render";
 import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
 
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const headingLevels = (html: string) => [...html.matchAll(/<h([1-6])>/g)].map((m) => Number(m[1]));
@@ -89,6 +90,11 @@ describe("homepage JSON-LD", () => {
     expect(person.description.length).toBeGreaterThan(50);
     const profilePage = ld["@graph"].find((n: { "@type": string }) => n["@type"] === "ProfilePage");
     expect(profilePage.mainEntity["@id"]).toBe(person["@id"]);
+  });
+
+  it("matches the profile data", () => {
+    expect(person.knowsAbout).toEqual(profile.knowsAbout);
+    expect(person.description).toBe(profile.summary);
   });
 
   it("lists knowsAbout terms that also appear in the homepage text", () => {

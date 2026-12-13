@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import SectionHeading from "@/components/SectionHeading";
 import { useToast } from "@/hooks/use-toast";
 import { site } from "@/data/site";
+import Todo from "@/components/Todo";
 import { HONEYPOT, isBot, validate, type Errors, type Fields, type Status } from "@/lib/contact";
 
 // EmailJS identifiers. The public key is meant to be exposed in the browser.
@@ -18,8 +19,14 @@ const EMAILJS = {
 
 const channels = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, external: false },
+  ...(site.whatsapp
+    ? [{ label: "WhatsApp", value: `+${site.whatsapp}`, href: `https://wa.me/${site.whatsapp}`, external: true }]
+    : []),
   { label: "LinkedIn", value: site.linkedin.handle, href: site.linkedin.url, external: true },
   { label: "GitHub", value: site.github.handle, href: site.github.url, external: true },
+  ...(site.freelanceUrl
+    ? [{ label: "Freelance", value: new URL(site.freelanceUrl).hostname, href: site.freelanceUrl, external: true }]
+    : []),
 ];
 
 const Contact = () => {
@@ -104,8 +111,8 @@ const Contact = () => {
           index="06"
           label="Contact"
           id="contact-title"
-          title="Let's work on something useful."
-          lede="I'm looking for entry-level AI/ML roles, freelance work, and data-focused projects. If you have a problem to solve or want to collaborate, get in touch."
+          title="Contact"
+          lede="If you're hiring, or you need something built (a chatbot for your documents, Urdu text analysis, or an AI tool for your team), email me or send a WhatsApp message. I usually reply within a day."
         />
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
@@ -130,17 +137,23 @@ const Contact = () => {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 leading-relaxed text-muted-foreground">
-              Best reached by{" "}
-              <a className="text-link text-foreground" href={`mailto:${site.email}`}>
-                email
-              </a>{" "}
-              or WhatsApp. My number is on my{" "}
-              <a className="text-link text-foreground" href={site.resume.path} target="_blank" rel="noopener noreferrer">
-                resume
-              </a>
-              .
-            </p>
+            {!site.whatsapp && (
+              <>
+                <Todo>WhatsApp number (site.whatsapp) to show a WhatsApp button</Todo>
+                <p className="mt-6 leading-relaxed text-muted-foreground">
+                  Best reached by{" "}
+                  <a className="text-link text-foreground" href={`mailto:${site.email}`}>
+                    email
+                  </a>{" "}
+                  or WhatsApp. My number is on my{" "}
+                  <a className="text-link text-foreground" href={site.resume.path} target="_blank" rel="noopener noreferrer">
+                    resume
+                  </a>
+                  .
+                </p>
+              </>
+            )}
+            {!site.freelanceUrl && <Todo>Upwork/Fiverr profile URL (site.freelanceUrl), or remove this note</Todo>}
             <p className="label mt-4">{site.location}</p>
           </div>
 

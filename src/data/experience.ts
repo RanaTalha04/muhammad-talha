@@ -14,7 +14,10 @@ export const experiences: TimelineItem[] = [
     organization: "UBL (United Bank Limited)",
     period: "Oct 2026 - Present",
     location: "Lahore",
-    points: ["Current role while I transition into AI engineering."],
+    points: [
+      "I help bank customers with their questions every day, in Urdu and English.",
+      "Seeing how support teams work gave me the idea for my AI Support Draft Agent.",
+    ],
   },
   {
     title: "Data Science Trainee",

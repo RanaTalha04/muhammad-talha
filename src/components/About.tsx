@@ -1,40 +1,29 @@
 import SectionHeading from "@/components/SectionHeading";
-import { focusAreas } from "@/data/profile";
+import { profile } from "@/data/profile";
+import { site } from "@/data/site";
+
+/** Bolds the name where it first appears in the bio. */
+const withName = (text: string) => {
+  const i = text.indexOf(site.name);
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className="font-medium text-foreground">{site.name}</span>
+      {text.slice(i + site.name.length)}
+    </>
+  );
+};
 
 const About = () => (
   <section id="about" aria-labelledby="about-title" className="py-24 md:py-32">
     <div className="shell">
-      <SectionHeading index="01" label="About" id="about-title" title="A bit about me." />
+      <SectionHeading index="01" label="About" id="about-title" title="About" />
 
-      <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-        <div className="space-y-5 text-lg leading-relaxed text-muted-foreground lg:col-span-6">
-          <p>
-            I'm <span className="font-medium text-foreground">Muhammad Talha</span>. I finished my BS in Computer
-            Science at UET Lahore in 2026, and I'm now working at UBL while I look for my first AI engineering job.
-          </p>
-          <p>
-            I got into machine learning through university coursework and kept going with my own projects. Most of
-            them are in NLP, partly because there isn't much tooling for Urdu, so there's always something to build.
-          </p>
-          <p>
-            Where I want to go next is where AI meets the physical world. Outside of work I've been reading about and
-            experimenting with robotics, electronics, and computer vision, and I'm curious about AI agents that can use
-            tools and act on their own. At DevFest 2026 in Lahore, I attended a workshop on building agents with
-            Google's Agent Development Kit (ADK). I'm still early with most of it, but it's what I keep coming back to.
-          </p>
-        </div>
-
-        <dl className="divide-y divide-border border-y border-border lg:col-span-6">
-          {focusAreas.map((area, i) => (
-            <div key={area.title} className="grid grid-cols-[2.5rem_1fr] gap-x-4 py-5">
-              <span className="label pt-1">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <dt className="font-medium">{area.title}</dt>
-                <dd className="mt-1 text-muted-foreground">{area.description}</dd>
-              </div>
-            </div>
-          ))}
-        </dl>
+      <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+        {profile.bio.map((para, i) => (
+          <p key={i}>{i === 0 ? withName(para) : para}</p>
+        ))}
       </div>
     </div>
   </section>

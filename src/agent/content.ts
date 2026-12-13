@@ -1,8 +1,9 @@
 import { site } from "@/data/site";
 import { profile, focusAreas } from "@/data/profile";
-import { projects, type Project } from "@/data/projects";
+import { featuredProjects, projects, type Project } from "@/data/projects";
 import { experiences, education, type TimelineItem } from "@/data/experience";
 import { certifications } from "@/data/certifications";
+import { skillGroups } from "@/data/skills";
 
 /**
  * Agent-facing content for every route. Markdown is the source of truth; the
@@ -59,11 +60,14 @@ const projectSummary = (p: Project, level: "##" | "###") =>
 
 const contactList = [
   `- Email: [${site.email}](mailto:${site.email})`,
+  ...(site.whatsapp ? [`- WhatsApp: [+${site.whatsapp}](https://wa.me/${site.whatsapp})`] : []),
   `- LinkedIn: [${site.linkedin.handle}](${site.linkedin.url})`,
   `- GitHub: [${site.github.handle}](${site.github.url})`,
   `- Resume (PDF): [${abs(site.resume.path)}](${abs(site.resume.path)})`,
   `- Location: ${site.location}`,
 ].join("\n");
+
+const skillList = skillGroups.map((g) => `- **${g.name}**: ${g.items.join(", ")}`).join("\n");
 
 const certList = certifications.map((c) => `- ${c.title}, ${c.issuer}${c.date ? ` (${c.date})` : ""}`).join("\n");
 
@@ -76,21 +80,21 @@ const home = (): AgentRoute => ({
   markdown: page(
     `# ${site.name}, AI Engineer`,
     `> ${profile.summary}`,
-    `Currently seeking: ${site.seeking}`,
+    `Looking for work: ${site.seeking}${site.startDate ? ` I can start ${site.startDate}.` : ""}`,
+    focusAreas.map((a) => `- **${a.title}**: ${a.detail}`).join("\n"),
     "## About",
     ...profile.bio,
-    focusAreas.map((a) => `- **${a.title}**: ${a.description}`).join("\n"),
     "## Experience",
     timeline(experiences),
     "## Education",
     timeline(education),
     "## Featured projects",
-    projects
-      .filter((p) => p.featured)
-      .map((p) => projectSummary(p, "###"))
+    featuredProjects.map((p) => projectSummary(p, "###"))
       .join("\n\n"),
     `[See all ${projects.length} projects](${abs("/projects")})`,
-    certifications.length ? "## Certifications" : "",
+    "## Skills",
+    skillList,
+    certifications.length ? "## Certificates" : "",
     certList,
     "## Contact",
     contactList,
@@ -105,7 +109,15 @@ const allProjects = (): AgentRoute => ({
   markdown: page(
     "# All projects",
     "Everything I've built, from ML pipelines to NLP research and backend services.",
-    projects.map((p) => projectSummary(p, "##")).join("\n\n"),
+    projects
+      .filter((p) => p.category !== "other")
+      .map((p) => projectSummary(p, "##"))
+      .join("\n\n"),
+    "## Other projects",
+    projects
+      .filter((p) => p.category === "other")
+      .map((p) => projectSummary(p, "###"))
+      .join("\n\n"),
     discovery,
   ),
 });
@@ -143,14 +155,14 @@ const about = (): AgentRoute => ({
     `# About ${site.name}`,
     `> ${profile.summary}`,
     ...profile.bio,
-    "## Focus areas",
-    focusAreas.map((a) => `- **${a.title}**: ${a.description}`).join("\n"),
     "## Experience",
     timeline(experiences),
     "## Education",
     timeline(education),
-    certifications.length ? "## Certifications" : "",
+    certifications.length ? "## Certificates" : "",
     certList,
+    "## Skills",
+    skillList,
     "## What I'm looking for",
     site.seeking,
     discovery,
@@ -163,11 +175,11 @@ const contact = (): AgentRoute => ({
   description: `How to contact ${site.name} about AI/ML roles, freelance work, or collaboration.`,
   markdown: page(
     `# Contact ${site.name}`,
-    "I'm looking for entry-level AI/ML roles, freelance work, and data-focused projects. If you have a problem to solve or want to collaborate, get in touch.",
+    "If you're hiring, or you need something built (a chatbot for your documents, Urdu text analysis, or an AI tool for your team), email me or send a WhatsApp message. I usually reply within a day.",
     "## Channels",
     contactList,
     "## How to reach me",
-    "Email is the most reliable channel and I usually reply within a few days. You can also use the contact form on this page, which delivers your name, email address, and message to my inbox. My WhatsApp number is on my resume.",
+    `Email is the most reliable channel. You can also use the contact form on this page, which delivers your name, email address, and message to my inbox. ${site.whatsapp ? `WhatsApp: +${site.whatsapp}.` : "My WhatsApp number is on my resume."}`,
     "When you write, it helps to say what the role or project is, the tools involved, and your timeline. I'm based in Lahore, Pakistan (PKT, UTC+5) and open to remote work.",
     discovery,
   ),

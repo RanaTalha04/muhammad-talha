@@ -2,29 +2,23 @@ import { ArrowDownRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/profile-photo.webp";
 import { site } from "@/data/site";
+import { focusAreas, profile } from "@/data/profile";
+import Todo from "@/components/Todo";
 
 const stack = ["Python", "PyTorch", "Transformers", "LangChain", "ChromaDB", "FastAPI", "Docker"];
 
-const focusAreas = [
-  { title: "Machine Learning", detail: "Scikit-learn models served with FastAPI" },
-  { title: "NLP", detail: "Urdu and English sentiment, translation" },
-  { title: "Generative AI", detail: "RAG apps and local LLMs with Ollama" },
-];
 
 const Hero = () => (
   <section id="home" aria-labelledby="hero-title" className="pt-28 md:pt-36">
     <div className="shell">
       <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
-          <p className="label mb-8">Machine Learning · NLP · Generative AI</p>
-
           <h1 id="hero-title" className="text-display font-semibold">
             {site.name}
           </h1>
 
           <p className="mt-6 max-w-xl text-xl leading-snug text-foreground/90 md:text-2xl">
-            I'm a CS graduate from UET Lahore. I build ML and NLP projects, mostly with{" "}
-            <em className="font-medium not-italic text-primary">Python, Transformers and FastAPI</em>.
+            {profile.intro}
           </p>
 
           {/* <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
@@ -63,9 +57,14 @@ const Hero = () => (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
-              Currently seeking
+              Looking for work
             </p>
             <p className="mt-2 leading-relaxed">{site.seeking}</p>
+            {site.startDate ? (
+              <p className="mt-1 leading-relaxed">I can start {site.startDate}.</p>
+            ) : (
+              <Todo>start date (site.startDate in src/data/site.ts)</Todo>
+            )}
             <p className="label mt-3">{site.location}</p>
           </div>
         </div>

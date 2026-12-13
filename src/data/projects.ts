@@ -35,8 +35,18 @@ export interface Project {
   image?: string;
   /** Optional real screenshots, shown on the detail page. */
   screenshots?: string[];
-  /** Optional demo video (path under /public), shown on the detail page. */
-  video?: { src: string; poster?: string };
+  /** Why I built it, one or two sentences. Copied from longDescription, never new claims. */
+  problem?: string;
+  /** "How it works" steps, drawn as a flow diagram. */
+  diagram?: string[];
+  /** Measured results, each with its number. */
+  results?: string[];
+  /** Short demo: a GIF/screenshot or a video under /public. Shown above the project link. */
+  demo?: { kind: "image" | "video"; src: string; poster?: string; alt?: string };
+  /** What I learned / what I'd do next, 2–3 points. */
+  learned?: string[];
+  /** Specific hints for missing sections, shown as dev-only TODO notes. */
+  placeholders?: Partial<Record<"problem" | "results" | "demo" | "learned", string>>;
 }
 
 export const projects: Project[] = [
@@ -61,6 +71,20 @@ export const projects: Project[] = [
       "FastAPI endpoints for upload, indexing, retrieval, and chat",
       "Deployed live on Render",
     ],
+    problem: "I built Lecture Chat because searching through long lecture PDFs before exams was slow.",
+    diagram: [
+      "PDF upload",
+      "PyMuPDF chunking",
+      "Embeddings",
+      "ChromaDB",
+      "Retrieve top passages",
+      "Groq LLM",
+      "Answer with file + page",
+    ],
+    placeholders: {
+      results: "e.g. how many test questions, % answered with the correct page",
+      demo: "demo.gif of asking a question (shown above the Live app button, since Render takes a minute to wake)",
+    },
     status: "completed",
     featured: true,
   },
@@ -81,6 +105,16 @@ export const projects: Project[] = [
       "73K+ English and Urdu sentences labelled with DistilBERT and M2M100",
       "81% accuracy on English, 80% on Urdu",
     ],
+    problem: "Most sentiment datasets are English-only, so I built one from Pakistani drama subtitles.",
+    diagram: [
+      "160K+ drama subtitle lines",
+      "M2M100 translation",
+      "DistilBERT labelling",
+      "73K+ English and Urdu sentences",
+      "Sentiment models",
+    ],
+    results: ["81% accuracy on English", "80% accuracy on Urdu"],
+    placeholders: { results: "baseline accuracy, F1-score, which models were compared" },
     status: "completed",
     featured: true,
   },
@@ -101,6 +135,14 @@ export const projects: Project[] = [
       "Drafts replies using the order context",
       "Every draft needs human approval",
       "Runs locally with Llama 3.2 through Ollama",
+    ],
+    problem: "Letting an AI reply to customers on its own is risky, so this prototype keeps a human in the loop.",
+    diagram: [
+      "Buyer message + order details",
+      "Classify issue type",
+      "Llama 3.2 drafts a reply (Ollama)",
+      "Person accepts or rejects",
+      "Nothing is sent automatically",
     ],
     status: "completed",
     featured: true,
@@ -123,6 +165,12 @@ export const projects: Project[] = [
       "Long-term memory in ChromaDB",
       "Fully offline, so user data stays on the device",
     ],
+    diagram: [
+      "Voice or text input",
+      "Gemma 3 through Ollama",
+      "Long-term memory in ChromaDB",
+      "Files, apps and multi-step tasks",
+    ],
     status: "completed",
     featured: true,
   },
@@ -142,6 +190,13 @@ export const projects: Project[] = [
       "Preprocessing and feature scaling pipeline",
       "Compared Logistic Regression, Random Forest, and SVM",
       "Ensemble methods scored best under cross-validation",
+    ],
+    diagram: [
+      "Clinical features",
+      "Cleaning and scaling",
+      "Logistic Regression, Random Forest, SVM",
+      "Cross-validation",
+      "Risk class",
     ],
     status: "completed",
     featured: false,
@@ -163,6 +218,13 @@ export const projects: Project[] = [
       "Regression model trained and evaluated to estimate final grades",
       "FastAPI service for real-time predictions",
     ],
+    diagram: [
+      "Student details",
+      "Preprocessing pipeline",
+      "Regression model",
+      "FastAPI + Pydantic",
+      "Predicted grade",
+    ],
     status: "completed",
     featured: false,
   },
@@ -182,6 +244,14 @@ export const projects: Project[] = [
       "Random Forest model served through FastAPI",
       "Request and response validation with Pydantic",
       "Docker image published on Docker Hub",
+    ],
+    problem: "I built this to practise taking a model all the way to deployment.",
+    diagram: [
+      "Request",
+      "Pydantic validation",
+      "Random Forest model",
+      "FastAPI response",
+      "Docker image on Docker Hub",
     ],
     status: "completed",
     featured: false,
@@ -204,6 +274,7 @@ export const projects: Project[] = [
       "PostgreSQL storage",
       "Interactive API docs with Swagger UI",
     ],
+    diagram: ["Sign up / log in", "JWT token", "FastAPI CRUD endpoints", "PostgreSQL"],
     status: "completed",
     featured: false,
   },
@@ -220,6 +291,8 @@ export const projects: Project[] = [
     longDescription:
       "I fine-tuned Facebook's M2M100 translation model on more than 160K Urdu subtitles to translate them into English. Training ran on Kaggle's free GPUs. The fine-tuned model reached a BLEU score of 57 on this data. This translation step also fed into my bilingual sentiment analysis project.",
     highlights: ["Fine-tuned M2M100 on 160K+ subtitles", "BLEU score of 57", "Trained on a Kaggle GPU"],
+    diagram: ["160K+ Urdu subtitles", "Fine-tune M2M100 on a Kaggle GPU", "English translation"],
+    results: ["BLEU score of 57"],
     status: "completed",
     featured: false,
   },
@@ -243,7 +316,9 @@ export const projects: Project[] = [
       "Progress saved on the device with Zustand and AsyncStorage, plus local reminder notifications",
       "Static download page built with Vite and Tailwind, deployed on Netlify",
     ],
-    video: { src: "/videos/statup-demo.mp4", poster: "/videos/statup-demo-poster.jpg" },
+    demo: { kind: "video", src: "/videos/statup-demo.mp4", poster: "/videos/statup-demo-poster.jpg", alt: "Statup demo video" },
+    problem: "I wanted a workout app that made me come back every day, so I built one that plays like a game.",
+    diagram: ["Daily quest", "Log reps", "XP and levels", "Stat points", "Missed quest: penalty workout"],
     status: "completed",
     featured: false,
     category: "other",
@@ -252,6 +327,12 @@ export const projects: Project[] = [
 
 /** Featured projects, in array order. Kept to AI work. */
 export const featuredProjects = projects.filter((p) => p.featured && p.category !== "other");
+
+/** longDescription without its opening "problem" sentence, for the "How it works" text. */
+export const howItWorks = (p: Project): string => {
+  const text = p.longDescription ?? p.description;
+  return p.problem && text.startsWith(p.problem) ? text.slice(p.problem.length).trim() : text;
+};
 
 export const getProjectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
 

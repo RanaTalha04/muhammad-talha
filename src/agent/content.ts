@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 import { profile, focusAreas } from "@/data/profile";
-import { featuredProjects, projects, type Project } from "@/data/projects";
+import { featuredProjects, howItWorks, projects, type Project } from "@/data/projects";
 import { experiences, education, type TimelineItem } from "@/data/experience";
 import { certifications } from "@/data/certifications";
 import { skillGroups } from "@/data/skills";
@@ -139,10 +139,17 @@ const projectRoute = (p: Project): AgentRoute => ({
     `# ${p.title}`,
     `${p.platform} · ${p.role} · ${p.status === "completed" ? "Completed" : "In progress"}`,
     p.description,
-    p.longDescription ?? "",
-    p.highlights?.length ? "## Highlights" : "",
+    p.problem ? "## The problem" : "",
+    p.problem ?? "",
+    "## How it works",
+    p.diagram?.join(" → ") ?? "",
+    howItWorks(p),
     p.highlights?.map((h) => `- ${h}`).join("\n") ?? "",
-    "## Tools",
+    p.results?.length ? "## Results" : "",
+    p.results?.map((r) => `- ${r}`).join("\n") ?? "",
+    p.learned?.length ? "## What I learned and what I'd do next" : "",
+    p.learned?.map((l) => `- ${l}`).join("\n") ?? "",
+    "## Tech stack",
     p.tools.map((t) => `- ${t}`).join("\n"),
     "## Links",
     [
